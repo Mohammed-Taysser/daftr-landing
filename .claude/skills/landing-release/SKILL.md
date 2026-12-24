@@ -1,0 +1,18 @@
+---
+name: landing-release
+description: Publish a Daftr release on the landing site. Fills src/release.ts from the release's SHA256SUMS and file sizes with scripts/fill-release.mjs, builds and checks, then lists the steps the owner runs in order (gh release create on Mohammed-Taysser/daftr-landing, then push to deploy). Use when the owner says a new Daftr version is ready to publish.
+---
+
+# Release on the landing site
+
+Rules: `.claude/rules/release-data.md`. Pushing and `gh release create` always need the owner's explicit yes; never run them on your own.
+
+1. Ask the owner for the version and the folder holding the installers, `SHA256SUMS` and the release notes (from the Daftr repo's release build). Expect `Daftr-Setup-<v>.exe`, `daftr_<v>_amd64.deb`, `Daftr-<v>.AppImage`.
+2. Fill the data: `pnpm fill-release --sums <folder>/SHA256SUMS --dir <folder> --version <v> --date <YYYY-MM-DD>`. It fails if a file or a hash is missing. Show `git diff src/release.ts` to the owner.
+3. Verify with `landing-verify`, and `pnpm check --release` must pass.
+4. Show the owner these steps, in order, and wait for a yes before each one that publishes:
+   1. Commit (`landing-commit`): `chore(release): <v>`.
+   2. Create the GitHub Release first, so the download links work before the page changes:
+      `gh release create v<v> <folder>/Daftr-Setup-<v>.exe <folder>/daftr_<v>_amd64.deb <folder>/Daftr-<v>.AppImage <folder>/SHA256SUMS --repo Mohammed-Taysser/daftr-landing --title "Daftr <v>" --notes-file <folder>/<release-notes>.md`
+   3. `git push origin main` (Vercel deploys on the push).
+   4. Open the live page in both languages, click each download link, and compare one downloaded file's SHA-256 with the page.
