@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "node --require ./scripts/use-ts6.cjs node_modules/eslint/bin/eslint.js .",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.mjs",
     "fill-release": "node scripts/fill-release.mjs"
@@ -28,7 +28,6 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
-    "typescript": "7.1.2",
-    "typescript-6": "npm:typescript@6.0.3"
+    "typescript": "6.0.3"
   }
 }
