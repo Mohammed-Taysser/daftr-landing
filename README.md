@@ -4,7 +4,7 @@ The public landing page and downloads for [Daftr](https://github.com/Mohammed-Ta
 
 ## Build
 
-Node 24 and pnpm 11.
+Node 24 (`.nvmrc`) and pnpm 11.
 
 ```sh
 pnpm install
@@ -15,7 +15,7 @@ pnpm typecheck
 pnpm check        # reads out/: lang/dir, links, images, banned words, raw colours
 ```
 
-`pnpm lint` runs ESLint with a TypeScript 6 copy through `scripts/use-ts6.cjs`, because typescript-eslint does not support TypeScript 7 yet; `tsc` and the build use TypeScript 7. Remove the shim when typescript-eslint catches up.
+TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript support accepts; move to 7 when it does.
 
 ## The user guide
 
@@ -35,7 +35,7 @@ The download links point to `https://github.com/Mohammed-Taysser/daftr-landing/r
 
 ## Vercel
 
-Import the repository with the **Next.js** framework preset. The build command is `pnpm build` and the output directory is `out/` (set in `vercel.json`). `vercel.json` also sets the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no analytics, no cookie and no third-party request.
+Vercel builds it with its Next.js preset and default settings; `vercel.json` holds only the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no analytics, no cookie and no third-party request.
 
 ## Working with AI agents
 

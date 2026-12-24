@@ -1,6 +1,6 @@
 # AGENTS.md: rules for AI agents (and humans) working on daftr-landing
 
-This repository is the public landing page and download site for **Daftr (دَفتر)**, an offline POS and shop-management app for bookshops and stationery shops in Egypt. It is Daftr's free v1 site (ADR-308, task 10.8). The Daftr source repository is **private and separate**: this repo holds only the site. The decisions live in the Daftr repo (`docs/spec/21-decision-log.md`, ADR-308; the design sheet in `docs/design-reviews/10.8-landing/`).
+This repository is the public landing page and download site for **Daftr (دَفتر)**, an offline POS and shop-management app for bookshops and stationery shops in Egypt. It is Daftr's free v1 site (ADR-308, task 10.8). The Daftr source repository is **private and separate** (`Mohammed-Taysser/daftr`, cloned beside this one as `../daftr`): this repo holds only the site. The decisions live in the Daftr repo (`docs/spec/21-decision-log.md`, ADR-308; the design sheet in `docs/design-reviews/10.8-landing/`).
 
 ## 1. Owner requests are proposals: ask, don't guess
 
@@ -12,12 +12,12 @@ This repository is the public landing page and download site for **Daftr (دَف
 
 ## 2. Stack and commands
 
-Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScript, the owner's `officehut` UI kit, plain CSS from `src/styles/`. Node 24, pnpm 11. Deployed on Vercel (preset Next.js, output `out/`).
+Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScript, the owner's `officehut` UI kit, plain CSS from `src/styles/`. Node 24, pnpm 11. Deployed on Vercel with its Next.js preset and default settings.
 
 | Command | What it does |
 |---|---|
 | `pnpm dev` / `pnpm build` | Dev server / static export into `out/` |
-| `pnpm lint` / `pnpm typecheck` | ESLint (runs with a TS 6 shim, see `scripts/use-ts6.cjs`) / `tsc --noEmit` |
+| `pnpm lint` / `pnpm typecheck` | ESLint with `eslint-config-next` / `tsc --noEmit` |
 | `pnpm check` | `scripts/check-site.mjs` on `out/`: lang and dir, broken links and assets, image size and alt, banned words, raw colours. `--release` also fails on release placeholders |
 | `pnpm fill-release` | Fill `src/release.ts` from a release's `SHA256SUMS` |
 
