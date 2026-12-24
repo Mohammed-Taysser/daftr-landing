@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Daftr's app icon, large (40–512 px). Task 1.10, ADR-083, direction A "ledger leaf": a
+       navy ledger leaf with faint rules, the gold margin rule and a hand-drawn د with a gold
+       fatha. Sizes of 32 px and below use icon-small.svg, drawn separately. Task 1.11 renders
+       both into build/icon.ico and build/icons/*.png. -->
+  <rect x="28" y="14" width="200" height="228" rx="26" fill="#0C2D61"/>
+  <path d="M40 230H216" stroke="#F4F8FF" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M52 70H170M52 112H170M52 154H170M52 196H170" stroke="#1D4482" stroke-width="5"/>
+  <path d="M190 14V242" stroke="#F2B51C" stroke-width="8"/>
+  <path d="M106 96C126 124 150 150 144 176C140 192 126 198 106 198L64 198" fill="none" stroke="#F4F8FF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 72L118 56" stroke="#F2B51C" stroke-width="12" stroke-linecap="round"/>
+</svg>
