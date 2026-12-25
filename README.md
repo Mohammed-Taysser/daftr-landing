@@ -35,7 +35,7 @@ The download links point to `https://github.com/Mohammed-Taysser/daftr-landing/r
 
 ## Vercel
 
-Vercel builds it with its Next.js preset and default settings; `vercel.json` holds only the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no analytics, no cookie and no third-party request.
+Vercel builds it with its Next.js preset and default settings; `vercel.json` holds only the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no cookie and no third-party request; Vercel Web Analytics counts visits anonymously through the site's own origin (owner, 2026-12-25).
 
 ## Working with AI agents
 

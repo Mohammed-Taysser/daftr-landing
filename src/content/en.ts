@@ -185,7 +185,7 @@ export const en: Content = {
   },
   footer: {
     line1: 'Daftr · free during version 1',
-    line2: 'This site uses no tracking or analytics.',
+    line2: 'This site counts visits anonymously, with no cookies.',
     guide: 'User guide',
     notes: 'Release notes',
     download: 'Download',

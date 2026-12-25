@@ -17,6 +17,7 @@
     "fill-release": "node scripts/fill-release.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "next": "16.5.3",
     "officehut": "0.1.0",
     "react": "19.3.1",

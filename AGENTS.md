@@ -42,7 +42,7 @@ Full rules in `.claude/rules/design.md` and `.claude/rules/rtl-and-languages.md`
 
 ## 5. Privacy and hosting
 
-No analytics, no cookies, no consent banner, no external CDNs, fonts or scripts. Everything is self-hosted. `vercel.json` carries the security headers; keep the CSP on `default-src 'self'`.
+No cookies, no consent banner, no external CDNs, fonts or scripts. The one exception to "no analytics" is Vercel Web Analytics (owner, 2026-12-25): cookieless, served and sent through the site's own origin (`/_vercel/insights`), so the CSP stays on `default-src 'self'`; the footer says so in both languages. Everything is self-hosted. `vercel.json` carries the security headers; keep the CSP on `default-src 'self'`.
 
 ## 6. Release data
 
