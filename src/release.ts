@@ -11,11 +11,11 @@ export type ReleaseFile = {
 
 export const release = {
   version: '1.0.0',
-  date: null as string | null, // TODO: ISO date of the release, e.g. '2026-12-30'
+  date: '2026-12-25' as string | null, // TODO: ISO date of the release, e.g. '2026-12-30'
   files: {
-    windows: { name: 'Daftr-Setup-1.0.0.exe', sizeBytes: null, sha256: null },
-    deb: { name: 'daftr_1.0.0_amd64.deb', sizeBytes: null, sha256: null },
-    appImage: { name: 'Daftr-1.0.0.AppImage', sizeBytes: null, sha256: null },
+    windows: { name: 'Daftr-Setup-1.0.0.exe', sizeBytes: 150342955, sha256: 'd6d77c7638b0ac0f374d15ed61d0413c31317068875e9ae8a9104230d89be7c7' },
+    deb: { name: 'daftr_1.0.0_amd64.deb', sizeBytes: 122365956, sha256: '5a2bf4cbec5df76fba5785b4a5f79d24c97e0a469ff9615f7f1c966e00cd0f22' },
+    appImage: { name: 'Daftr-1.0.0.AppImage', sizeBytes: 157665218, sha256: '4936cd7f445e50b03bfbd9edaf6b0273438c1d22b2c0ca09facc6105cf5b041b' },
   } satisfies Record<string, ReleaseFile>,
   checksumsFile: 'SHA256SUMS',
 } as const;
