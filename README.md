@@ -4,7 +4,7 @@ The public landing page and downloads for [Daftr](https://github.com/Mohammed-Ta
 
 ## Build
 
-Node 24 (`.nvmrc`) and pnpm 11.
+Node 26 (`.nvmrc`) and pnpm 11.
 
 ```sh
 pnpm install

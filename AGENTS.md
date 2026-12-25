@@ -12,7 +12,7 @@ This repository is the public landing page and download site for **Daftr (دَف
 
 ## 2. Stack and commands
 
-Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScript, the owner's `officehut` UI kit, plain CSS from `src/styles/`. Node 24, pnpm 11. Deployed on Vercel with its Next.js preset and default settings.
+Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScript, the owner's `officehut` UI kit, plain CSS from `src/styles/`. Node 26, pnpm 11. Deployed on Vercel with its Next.js preset and default settings.
 
 | Command | What it does |
 |---|---|
