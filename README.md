@@ -1,6 +1,6 @@
 # daftr-landing
 
-The public landing page and downloads for [Daftr](https://github.com/Mohammed-Taysser/daftr-landing) (دَفتر), free during version 1. A Next.js static export (`output: 'export'`) with the `officehut` UI kit. Arabic is `/`, English is `/en/`, the user guide is `/guide/` and `/en/guide/`. The Daftr source repository is private; this one holds only the site.
+The public landing page and downloads for [Daftr](https://github.com/Mohammed-Taysser/daftr-landing) (دَفتر), free during version 1. A Next.js static export (`output: 'export'`) with the `officehut` UI kit. Arabic is `/`, English is `/en/`, the user guide is `/guide/` and `/en/guide/`, what each version changed is `/whats-new/` and `/en/whats-new/`. The Daftr source repository is private; this one holds only the site.
 
 ## Build
 
@@ -21,13 +21,17 @@ TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript suppor
 
 `public/guide`, `public/en/guide` and `public/assets` come from the Daftr repo's `pnpm guide:web` (task 10.7c). The builder writes `guide/` (Arabic), `en/guide/` (English) and `assets/`; they are copied to the matching places in `public/`. Rebuild them in the Daftr repo and copy them again when the guide changes.
 
+## What's new
+
+`src/data/whats-new.json` comes from the Daftr repo: `node scripts/build-whats-new.mjs` gathers the released versions' notes into `out/whats-new/whats-new.json` (unreleased notes are never exported). Copy it over `src/data/whats-new.json`; `next build` renders both pages from it. Like the guide, do not edit it by hand: rebuild and copy it again with each release.
+
 ## A release
 
 Everything that changes per release is in `src/release.ts` (version, date, per file the name, size and SHA-256). Do not repeat these anywhere else.
 
 1. Build the installers in the Daftr repo. Collect `Daftr-Setup-<v>.exe`, `daftr_<v>_amd64.deb`, `Daftr-<v>.AppImage`, `SHA256SUMS` and the release notes in one folder.
 2. `pnpm fill-release --sums <folder>/SHA256SUMS --dir <folder> --version <v> --date <YYYY-MM-DD>`
-3. `pnpm build && pnpm check --release`
+3. Refresh `src/data/whats-new.json` (above), then `pnpm build && pnpm check --release`
 4. Create the GitHub Release first: `gh release create v<v> <files> --repo Mohammed-Taysser/daftr-landing --notes-file <notes>`
 5. Commit and push `main`; Vercel deploys.
 

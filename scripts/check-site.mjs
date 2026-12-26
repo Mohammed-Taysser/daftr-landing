@@ -4,7 +4,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'out');
-const PAGES = ['index.html', 'en/index.html'];
+const HOMES = ['index.html', 'en/index.html'];
+const PAGES = [...HOMES, 'whats-new/index.html', 'en/whats-new/index.html'];
 const BANNED = [
   'seamless', 'revolutionize', 'empower', 'unlock', 'effortless', 'elevate', 'cutting-edge',
   'next-generation', 'game-changer', 'supercharge', 'ثورة', 'الجيل القادم', 'حلول متكاملة',
@@ -85,7 +86,7 @@ for (const page of PAGES) {
   const html = readFileSync(join(OUT, page), 'utf8');
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').toLowerCase();
   for (const word of BANNED) if (text.includes(word.toLowerCase())) fail(page, `banned word: ${word}`);
-  if (!html.includes('mailto:')) fail(page, 'no support email link');
+  if (HOMES.includes(page) && !html.includes('mailto:')) fail(page, 'no support email link');
 }
 
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i;

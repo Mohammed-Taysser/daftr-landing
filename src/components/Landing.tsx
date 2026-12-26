@@ -4,6 +4,7 @@ import { release, urls, type ReleaseFile } from '../release';
 import { site } from '../site';
 import type { Content } from '../content/types';
 import { CopyButton } from './CopyButton';
+import { Footer, TopBar } from './Chrome';
 import { Marker } from './oh';
 
 const fill = (s: string) => s.replaceAll('{v}', release.version);
@@ -53,24 +54,7 @@ export function Landing({ c }: { c: Content }) {
   return (
     <>
       <header>
-        <div className="wrap b-top">
-          <span className="brandword" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Image className="logo-mark" src="/icon.svg" alt="" width={40} height={40} unoptimized />
-            <span style={{ fontSize: 30 }}>{c.brand}</span>
-          </span>
-          <div className="right">
-            <nav aria-label={c.brand}>
-              <a href="#day">{c.nav.day}</a>
-              <a href="#safe">{c.nav.safe}</a>
-              <a href="#download">{c.nav.download}</a>
-              <a href="#faq">{c.nav.faq}</a>
-              <a href={c.guideHref}>{c.nav.guide}</a>
-            </nav>
-            <a className="lang-switch" href={c.switchTo.href} hrefLang={c.switchTo.lang} lang={c.switchTo.lang}>
-              {c.switchTo.label}
-            </a>
-          </div>
-        </div>
+        <TopBar c={c} />
         <div className="wrap hero-b">
           <div>
             <span className="eyebrow">{c.hero.eyebrow}</span>
@@ -342,16 +326,7 @@ export function Landing({ c }: { c: Content }) {
         </div>
       </main>
 
-      <footer className="b-foot">
-        <div className="wrap">
-          <span>{c.footer.line1}<br />{c.footer.line2}</span>
-          <span className="links">
-            <a href={c.guideHref}>{c.footer.guide}</a>
-            <a href={urls.notes}>{c.footer.notes}</a>
-            <a href="#download">{c.footer.download}</a>
-          </span>
-        </div>
-      </footer>
+      <Footer c={c} />
     </>
   );
 }

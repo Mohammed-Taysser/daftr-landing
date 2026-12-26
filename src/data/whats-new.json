@@ -1,0 +1,311 @@
+{
+  "kinds": [
+    {
+      "key": "feature",
+      "ar": "ميزة جديدة",
+      "en": "New feature"
+    },
+    {
+      "key": "change",
+      "ar": "تغيير",
+      "en": "Change"
+    },
+    {
+      "key": "fix",
+      "ar": "إصلاح",
+      "en": "Fix"
+    },
+    {
+      "key": "security",
+      "ar": "أمان",
+      "en": "Security"
+    }
+  ],
+  "areas": [
+    {
+      "key": "sales",
+      "ar": "المبيعات",
+      "en": "Sales"
+    },
+    {
+      "key": "shifts",
+      "ar": "الورديات",
+      "en": "Shifts"
+    },
+    {
+      "key": "products",
+      "ar": "الأصناف",
+      "en": "Products"
+    },
+    {
+      "key": "stock",
+      "ar": "المخزون",
+      "en": "Stock"
+    },
+    {
+      "key": "purchases",
+      "ar": "المشتريات",
+      "en": "Purchases"
+    },
+    {
+      "key": "customers",
+      "ar": "العملاء وطلبات الكتب",
+      "en": "Customers and book requests"
+    },
+    {
+      "key": "reports",
+      "ar": "التقارير",
+      "en": "Reports"
+    },
+    {
+      "key": "backup",
+      "ar": "النسخ الاحتياطي",
+      "en": "Backup"
+    },
+    {
+      "key": "users",
+      "ar": "المستخدمون والأمان",
+      "en": "Users and security"
+    },
+    {
+      "key": "settings",
+      "ar": "الإعدادات",
+      "en": "Settings"
+    },
+    {
+      "key": "program",
+      "ar": "البرنامج",
+      "en": "The program"
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "entries": [
+        {
+          "kind": "feature",
+          "area": "customers",
+          "ar": "تسليم طلب الكتاب من نقطة البيع: زر «تسليم» في شاشة الطلب يفتح بيع جديد فيه الكتاب والعميل، والعربون بيتخصم من المطلوب. لو العربون أكبر من الإجمالي الباقي بيترد للعميل نقداً، والإيصال بيبيّن رقم الطلب والعربون والنقدية. والطلب يتقفل «تم التسليم» مع البيع.",
+          "en": "Deliver a book request through the point of sale: Deliver on the request's tab opens a new sale with the book and the customer, and the deposit comes off what is due. A deposit larger than the total gives the rest back in cash, and the receipt shows the request number, the deposit and the cash. The request is marked delivered with the sale."
+        },
+        {
+          "kind": "feature",
+          "area": "customers",
+          "ar": "إيصال العربون: لما تاخد عربون على طلب كتاب يُطبع له إيصال على طابعة الإيصالات، مكتوب عليه «ليس فاتورة بيع» وإن العربون بيتخصم من ثمن الكتاب عند الاستلام. ولو ماتطبعش تقدر تعيد المحاولة، وتعيد طباعته من شاشة الطلب.",
+          "en": "Deposit receipt: taking a deposit on a book request prints a receipt on the receipt printer, marked \"not a sale\" and saying the deposit comes off the book's price at pick-up. If it does not print you can retry, and you can reprint it from the request's tab."
+        },
+        {
+          "kind": "feature",
+          "area": "customers",
+          "ar": "العربون على طلبات الكتب: بعد تفعيله من الإعدادات (يطلب كلمة المرور) خُد عربون نقدي على الطلب من شاشته، ويظهر محجوزًا مع مين أخده وإمتى. لما تلغي طلب عليه عربون تختار تسترده نقدًا أو تصادره بسبب.",
+          "en": "Deposits on book requests: once turned on in Settings (it asks for your password), take a cash deposit on a request from its tab and see it held, with who took it and when. Cancelling a request that holds one asks whether to refund it in cash or forfeit it for a reason."
+        },
+        {
+          "kind": "feature",
+          "area": "shifts",
+          "ar": "إغلاق يوم العمل: شاشة جديدة (من قائمة المبيعات) تعرض ورديات اليوم وملخّصه وقائمة «قبل أن تغادر»، ويُغلق اليوم بتأكيد واحد بعد إغلاق كل الورديات على كل الأجهزة. بعد الإغلاق لا يمكن إلغاء فواتير ذلك اليوم، والوردية التالية تأخذ تاريخ اليوم التالي. ويصلك تنبيه لو بقيت وردية مفتوحة بعد وقت التذكير أو أُغلقت بفرق أكبر من الحد المسموح.",
+          "en": "Close the business day: a new screen (Sales menu) shows the day's shifts, its summary and a \"Before you go\" checklist, and closes the day with one confirmation once every device's shift is closed. After it, that day's invoices can no longer be cancelled and the next shift takes the next date. You are notified when a shift stays open past the reminder time or closes with a variance above the tolerance."
+        },
+        {
+          "kind": "feature",
+          "area": "shifts",
+          "ar": "تقرير اليوم: بعد إغلاق يوم العمل يظهر زر «تقرير اليوم» في شاشة إغلاق اليوم لطباعة التقرير على ورق A4 بملخص اليوم وطرق الدفع والكاشير والورديات والفرق، أو حفظه كملف PDF، أو تصديره إلى Excel. كل طباعة بعد الأولى تخرج بعلامة «نسخة».",
+          "en": "Day report: once the business day is closed, the Day report button on the close-the-day screen prints the report on A4 with the day's summary, payment methods, cashiers, shifts and variance, saves it as a PDF, or exports it to Excel. Every print after the first is marked COPY."
+        },
+        {
+          "kind": "feature",
+          "area": "program",
+          "ar": "كل ملف بيقترح دفتر اسمه بقى فيه نوعه ورقمه والتاريخ والساعة، زي «دفتر فاتورة 2026-000418 2026-12-05 21-21.pdf»: الحفظ PDF، والطباعة على طابعة PDF زي Microsoft Print to PDF، وكل تصدير.",
+          "en": "Every file Daftr suggests a name for now carries its kind, number, date and time, such as \"Daftr invoice 2026-000418 2026-12-05 21-21.pdf\": Save as PDF, printing to a PDF printer such as Microsoft Print to PDF, and every export."
+        },
+        {
+          "kind": "feature",
+          "area": "program",
+          "ar": "تقدر تحدّث دفتر من ملف ‎.daftr-update‎ على فلاشة من غير إنترنت: الإعدادات ← التحديث. دفتر بيتأكد إن الملف سليم ومن دفتر، وياخد نسخة احتياطية متحقَّق منها قبل ما يثبّت.",
+          "en": "Update Daftr offline from a .daftr-update file on a USB stick: Settings › Update. Daftr checks the file is genuine and whole, and takes a verified backup before it installs."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "نقطة البيع فيها الآن أزرار لكل عمل رئيسي بجانب مفتاحه: ادفع، والبحث عن صنف، والتعليق، والفواتير المعلقة، والمرتجع، وفي شاشة الدفع زر «المبلغ بالضبط» ثم «تأكيد»، فيمكن إتمام البيع بالماوس وحده.",
+          "en": "The point of sale now has a button beside the key for each main action (Pay, Search product, Hold, Held carts and Return), and the cash pane has Exact amount and Confirm, so a sale can be finished with the mouse alone."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "نغمة تنبيه عندما يكون الكود الممسوح غير موجود أو يُرفض البيع، ويمكن إيقافها من تفضيلاتي.",
+          "en": "A warning sound plays when a scanned code is unknown or a sale is refused; turn it off in My preferences."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "الاستبدال من شاشة البيع: دوس F11 واختار الأصناف اللي راجعة من فاتورة قديمة، فتنزل على الفاتورة بالسالب فوق الأصناف الجديدة، ويبان الفرق: على العميل يدفعه أو يترد له. F10 يحفظ الاستبدال ويطبع إيصال استبدال واحد فيه المرتجع والجديد، ولو مفيش أصناف جديدة يتحفظ كمرتجع عادي. الفاتورة المعلّقة أو اللي اتقفل البرنامج عليها بتفضل محتفظة بالمرتجع.",
+          "en": "Exchanges at the till: press F11 and pick the items coming back from an earlier invoice; they join the tape as minus rows above the new items, with the difference to pay or to give back. F10 saves the exchange and prints one exchange receipt with both halves; with no new items it saves a plain return. A held cart, or one open when the app closed, keeps its return."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "علِّق الفاتورة بـ F8 واستكملها بـ F9 من أي تبويب، واختر عميلًا للبيع أو أضف عميلًا جديدًا، واربط الباركود غير المعروف بصنف أو أنشئ له صنفًا من نقطة البيع، واضبط مدة الفواتير المعلقة من الإعدادات.",
+          "en": "Hold a sale with F8 and resume it with F9 from any tab, pick a customer for the sale or add a new one, link an unknown barcode to a product or create one from the point of sale, and set how long held sales are kept in Settings."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "طباعة البيع: بعد حفظ البيع يُطبع الإيصال تلقائيًا (أو بزر «طباعة» وCtrl+P، أو فاتورة A4 لهذه المرة)، وإن لم يُطبع تظهر رسالة حمراء بزر «إعادة المحاولة» والبيع محفوظ. في سجل المبيعات عمود يبين آخر طباعة لكل فاتورة، و«إعادة طباعة» نسخة واحدة عليها «نسخة»، و«حفظ كملف PDF». في الإعدادات: الطباعة بعد البيع وعدد النسخ والسؤال عن الورق.",
+          "en": "Printing a sale: after a sale is saved its receipt prints by itself (or with Print and Ctrl+P, or as an A4 invoice this time); a failed print shows a red notice with Retry, and the sale stays saved. Sales history shows each sale's latest print, reprints one copy marked COPY, and saves the invoice as PDF. Settings: print after a sale, copies, and ask which paper."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "نقطة البيع جاهزة: امسح الأصناف أو ابحث عنها بلوحة المفاتيح، وادفع نقدًا ويظهر الباقي، وتعود الفاتورة المفتوحة بعد إعادة التشغيل.",
+          "en": "The point of sale is here: scan or search products by keyboard, take cash and see the change, and an open sale comes back after a restart."
+        },
+        {
+          "kind": "feature",
+          "area": "purchases",
+          "ar": "شاشة «مشتريات جديدة» (F4): اكتب فاتورة المورد كما على الورق، اختر المورد أو أضفه، امسح الأصناف أو ابحث عنها (F2)، وعدّل الوحدة والكمية والسعر والخصم في السطر نفسه، مع تكلفة القطعة وآخر سعر شراء ومتوسط التكلفة وتنبيه عند تغير السعر أكثر من ٢٠٪. احفظ المسودة (Ctrl+S) لتأخذ رقمها وتعود بعد إعادة التشغيل، ثم استلمها (F10) ليزيد المخزون ويتغير متوسط التكلفة.",
+          "en": "New purchase screen (F4): type a supplier's invoice as it is on paper, choose or add the supplier, scan or search products (F2), and edit the unit, quantity, cost and discount right in the line, with the cost per piece, the last purchase cost, the average cost and a warning when the cost moved more than 20%. Save the draft (Ctrl+S) to number it and find it again after a restart, then receive it (F10) to add the stock and update the average costs."
+        },
+        {
+          "kind": "feature",
+          "area": "purchases",
+          "ar": "تبويب «المشتريات» في لوحة الموردين يعرض كل مشتريات المورد ويفتحها أو يعرضها في شاشة المشتريات. وفي «النواقص» اختر الأصناف بعلامة الاختيار ثم «إنشاء مسودة مشتريات» لتفتح مشتريات جديدة بكمية تعيد كل صنف إلى حد الطلب، واكتب الأسعار ثم احفظ.",
+          "en": "A Purchases tab in the suppliers pane lists a supplier's purchases and opens them, or shows them in the Purchases screen. In Low stock, tick the products and choose Create purchase draft to open a new purchase with the quantity that brings each back to its reorder level; type the costs, then save."
+        },
+        {
+          "kind": "feature",
+          "area": "purchases",
+          "ar": "شاشة «المشتريات»: ابحث برقم المشتريات أو المورد أو الفترة أو الحالة (مسودات، تم الاستلام، ملغاة)، وانظر في اللوحة أسفلها أصناف المشتريات وحركات المخزون التي أحدثها استلامها وأثرها على متوسط التكلفة وسجلها، ثم افتحها في تبويبها. كما تعرض المشتريات المستلمة الآن تكلفة القطعة الصحيحة لسطر الكرتونة أو الدستة.",
+          "en": "Purchases screen: find a purchase by its number, supplier, period or status (drafts, received, discarded), see in the pane under it the lines, the stock movements its receipt made, its effect on the average costs and its history, then open it in its own tab. A received purchase now shows the right cost per piece for a carton or dozen line."
+        },
+        {
+          "kind": "feature",
+          "area": "settings",
+          "ar": "إعدادات الإيصالات والفواتير: اختر طابعة الإيصالات (58 أو 80 مم) وطابعة A4 لهذا الجهاز وجرّب كل واحدة، واكتب رأس الفاتورة وتذييلها والملاحظة الضريبية وأرقام الطباعة، وشاهد معاينة فاتورة نموذج قبل الحفظ. خيار طباعة الشعار انتقل إلى هنا من معلومات المحل.",
+          "en": "Receipt and invoice settings: choose this PC's receipt printer (58 or 80 mm) and A4 printer and print a test on each, write the invoice header, footer, tax note and print digits, and preview a sample invoice before saving. The logo printing switches moved here from Shop information."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "إلغاء الفاتورة في يوم عملها من تفاصيل البيع: اكتب السبب، فتعود البنود إلى المخزون ويُسجَّل استرداد نقدي بالإجمالي وتصبح الفاتورة «ملغاة». الزر متاح للمالك والمدير، ويتعطل مع السبب لفاتورة عليها مرتجع أو من يوم سابق.",
+          "en": "Cancel a sale on its own business day from the sale details: give a reason, and its lines go back to stock, one cash refund of the total is recorded and the sale becomes Cancelled. Owners and managers have the button; it is disabled, with the reason, for a sale with a return or from an earlier day."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "شاشة سجل المبيعات: ابحث عن أي فاتورة برقمها أو بالعميل أو بالفترة أو بالحالة، واعرض بنودها ودفعها ومرتجعاتها وطباعتها وسجلها، أو افتحها في تبويب خاص بها. يرى الكاشير فواتيره فقط.",
+          "en": "Sales history: find any sale by its number, customer, period or status, and see its lines, payment, returns, prints and history, or open it in a tab of its own. A cashier sees only their own sales."
+        },
+        {
+          "kind": "feature",
+          "area": "reports",
+          "ar": "تقرير المبيعات وأداء الأصناف: شاشتان جديدتان في قائمة التقارير. تقرير المبيعات يجمع صافي المبيعات (المبيعات ناقص المرتجعات في يوم حدوثها) حسب اليوم أو الكاشير أو التصنيف، وأداء الأصناف يعرض أكثر عشرة أصناف مبيعًا والأصناف الراكدة التي لها رصيد ولم تُبع خلال 30 أو 60 أو 90 يومًا. كلاهما يُصدَّر إلى Excel بصفوفه وسطر إجمالي. وتظهر في لوحة البداية بطاقة «مبيعات اليوم»؛ ومن ليس لديه صلاحية التقارير يرى «مبيعاتك اليوم».",
+          "en": "Sales report and Product performance: two new screens in the Reports menu. The sales report adds up net sales (sales less the returns made that day) by day, cashier or category, and Product performance shows the ten best sellers and the slow movers, products with stock and no sale in 30, 60 or 90 days. Both export to Excel with their rows and a totals line. The dashboard gains a Today's sales tile; a user without the report permission sees Your sales today."
+        },
+        {
+          "kind": "feature",
+          "area": "sales",
+          "ar": "المرتجع: امسح الباركود اللي بقى مطبوع على الإيصال أو اكتب رقم الفاتورة، واختار الكميات وحالة كل صنف (صالح للبيع أو تالف) والسبب، والمبلغ بيترد نقداً ويتطبع إيصال المرتجع. مدة قبول المرتجع وإلغاء الفاتورة وورق المرتجع بقوا في الإعدادات.",
+          "en": "Returns: scan the barcode now printed on the receipt or type the invoice number, pick the quantities, each item's condition (resellable or damaged) and the reason; the refund is paid in cash and a return receipt prints. The return window, cancelling a sale and the return's paper are now in Settings."
+        },
+        {
+          "kind": "feature",
+          "area": "shifts",
+          "ar": "إغلاق الوردية: شاشة واحدة فيها قائمة ما قبل الإغلاق (الفواتير المعلّقة تبقيها للوردية القادمة أو تلغيها بسبب، والطباعة الفاشلة تقرّ بها)، وعدّ النقدية فئة فئة، والمتوقع في الدرج، والفرق. الفرق الأكبر من الحد المسموح (٥٫٠٠ ج.م) يحتاج سببًا وموافقة من صاحب صلاحية الاعتماد بالرقم السري أو كلمة المرور. اكتب المتبقي في الدرج وهو فكة بكرة، والباقي يروح للخزنة. لو الكهربا قطعت أثناء العدّ، العدّ بيرجع زي ما كان.",
+          "en": "Closing the shift: one sheet with the checklist before closing (held carts are kept for the next shift or discarded with a reason, failed prints are acknowledged), the cash count by denomination, the expected cash and the variance. A variance above the allowed limit (5.00 EGP) needs a reason and the approval of someone who holds the approval key, with their PIN or password. Type what stays in the drawer for tomorrow and the rest goes to the safe. If the power goes out while counting, the count comes back as it was."
+        },
+        {
+          "kind": "feature",
+          "area": "shifts",
+          "ar": "فتح الوردية: أول عملية فيها فلوس على الجهاز (بيع أو مرتجع أو استبدال أو إلغاء أو عربون) بتسأل عن فكة البداية الموجودة في الدرج، ومكتوب فيها المتروك من آخر إغلاق. اضغط Enter والوردية تتفتح والعملية تكمل على طول. كل فاتورة ومرتجع وعربون بقى تبع وردية الجهاز ويوم عملها.",
+          "en": "Opening the shift: the first cash action on a PC (a sale, return, exchange, cancellation or deposit) asks for the opening float in the drawer, filled with what was left at the last close. Press Enter and the shift opens and the action finishes. Every sale, return and deposit now belongs to the PC's shift and its business day."
+        },
+        {
+          "kind": "feature",
+          "area": "shifts",
+          "ar": "تقرير إغلاق الوردية (Z): يُطبع بعد إغلاق الوردية على إيصال ٥٨ أو ٨٠ مم أو على A4 حسب إعداد الجهاز، وفيه المبيعات والمرتجعات والنقدية والفرق وسبب الفرق ومن اعتمده. زر «تقرير مرحلي» (X) في شاشة قفل الوردية يطبع نفس الأرقام أثناء الوردية دون أن يغلقها. شاشة «الورديات وتقارير الإغلاق» تعرض الورديات بالفلاتر والفرق، وتعيد طباعة التقرير كنسخة، و«تصحيح هذا الإغلاق» يعدّل سبب الفرق وتوزيع الدرج والخزنة فقط بعد إدخال كلمة المرور، قبل إغلاق يوم العمل.",
+          "en": "The Z report prints after a shift closes, on a 58 or 80 mm receipt or on A4 as the PC's setting says, with the sales, returns, cash, variance, its reason and who approved it. The X report button on the close screen prints the same figures during the shift without closing it. The Shifts and Z reports screen lists the shifts with filters and the variance, reprints a report as a copy, and Correct this close changes only the variance reason and the drawer and safe split, after the password is typed again, until the business day is closed."
+        },
+        {
+          "kind": "feature",
+          "area": "purchases",
+          "ar": "استورد الموردين من ملف إكسل أو CSV بمعالج الاستيراد، ويتعرّف دفتر على المورد الموجود باسمه، ويحفظ الرقم المشترك مع تنبيه. وصدّر قائمة الموردين من شاشة «الموردون» أو من شاشة التصدير إلى XLSX أو CSV أو JSON.",
+          "en": "Import suppliers from an Excel or CSV file with the import wizard: Daftr finds an existing supplier by name and saves a shared phone with a warning. Export the suppliers list from the Suppliers screen or the Export screen as XLSX, CSV or JSON."
+        },
+        {
+          "kind": "feature",
+          "area": "purchases",
+          "ar": "شاشة «الموردون» الجديدة: أضف موردًا باسمه ورقم موبايل أو تليفون أرضي مصري وعنوانه وملاحظاته، وابحث بالاسم أو بأرقام الهاتف، وأوقف المورد بدل حذفه. لا يتكرر اسم مورد، ويُنبَّه إلى الرقم المشترك قبل الحفظ.",
+          "en": "New Suppliers screen: add a supplier with a name, an Egyptian mobile or landline, an address and notes, search by name or phone digits, and deactivate a supplier instead of deleting it. Two suppliers can't share a name, and a shared phone is pointed out before saving."
+        },
+        {
+          "kind": "feature",
+          "area": "program",
+          "ar": "إذا فشل تحديث من ملف، يُرجع دفتر بياناتك بنفسه كما كانت قبل التحديث، ويعرض الرقم المرجعي للدعم وزر إعادة تثبيت الإصدار السابق.",
+          "en": "If an update from a file fails, Daftr now puts your data back as it was before the update by itself, and shows the reference for support and a button to reinstall the previous version."
+        },
+        {
+          "kind": "feature",
+          "area": "program",
+          "ar": "دليل المستخدم داخل البرنامج: من «مساعدة ← دليل المستخدم» أو «عن دفتر» تلاقي صفحات بخطوات مرقّمة وصور عليها أرقام، وبحث في كل الدليل (Ctrl+F). المفتاح Shift+F1 وزر «؟» جنب التبويبات يفتحوا صفحة الشاشة اللي قدامك، وقبل تسجيل الدخول في رابط «مساعدة» بصفحات الدخول والقفل والرقم السري. كل مستخدم يشوف الصفحات المسموحله بيها بس.",
+          "en": "A user guide inside the app: open it from Help → User guide or About Daftr for pages with numbered steps and pictures marked with numbers, and search the whole guide (Ctrl+F). Shift+F1 and the ? button beside the tabs open the page for the screen in front of you, and before sign-in a Help link shows the pages on signing in, the lock and the PIN. Each user sees only the pages their role allows."
+        },
+        {
+          "kind": "change",
+          "area": "program",
+          "ar": "تفتح نافذة دفتر الآن مكبّرة وشريط المهام ظاهر. ومن الإعدادات ← المظهر ← النافذة يمكنك اختيار فتحها بالحجم العادي على هذا الجهاز، ويسري من التشغيل التالي.",
+          "en": "Daftr's window now opens maximized with the taskbar still visible. In Settings › Appearance › Window you can choose the normal size for this PC from the next start."
+        },
+        {
+          "kind": "fix",
+          "area": "customers",
+          "ar": "طلب الكتاب المفتوح في تبويب خاص بيعرض «—» للصف أو المادة أو الباركود الدولي أو الملاحظات لما تكون فاضية، بدل «اختر طلبًا من القائمة».",
+          "en": "A book request opened in its own tab now shows \"—\" for an empty grade, subject, ISBN or notes, instead of \"Select a request in the list.\""
+        },
+        {
+          "kind": "fix",
+          "area": "program",
+          "ar": "الضغط مرتين بسرعة على «حفظ» أو على Enter يحفظ مرة واحدة فقط، والطلب الذي لم يصله رد يُرسل مرة أخرى دون تكرار العمل.",
+          "en": "A quick double click on Save, or Enter pressed twice, now saves once; a request that got no answer is sent again without doing the work twice."
+        },
+        {
+          "kind": "fix",
+          "area": "products",
+          "ar": "على ويندوز، استيراد ملفات إكسل كان ساعات بيرفض الملف أو بيقرا خلايا النص فاضية. دلوقتي بيقرا كل الأوراق والنصوص صح.",
+          "en": "On Windows, an Excel import sometimes refused the file or read its text cells as empty. It now reads every sheet and text cell correctly."
+        },
+        {
+          "kind": "fix",
+          "area": "users",
+          "ar": "القفل بعد عدم الاستخدام بقى يشتغل حتى لو ظهر إشعار أو برنامج تاني فوق دفتر والماوس ثابت؛ قبل كده ده كان بيأجل القفل.",
+          "en": "The idle lock now locks even when a notification or another program's window opens over Daftr while the mouse stays still; before, that put the lock off."
+        },
+        {
+          "kind": "fix",
+          "area": "program",
+          "ar": "عدد التنبيهات غير المقروءة على جرس التنبيهات يظهر كاملًا ولم يعد حافة النافذة تقطعه.",
+          "en": "The unread count on the notifications bell shows in full instead of being cut off by the window's edge."
+        },
+        {
+          "kind": "fix",
+          "area": "program",
+          "ar": "الضغط السريع على «طباعة» (أو Ctrl+P) ما بقاش بيطبع الفاتورة أكتر من مرة: الزر بيقول «جارٍ الطباعة…» لحد ما الطابعة ترد، وأي محاولة تانية بتظهر سطر هادي، وطباعة نسخة تانية بعد ثواني بتسأل الأول.",
+          "en": "Clicking Print quickly (or pressing Ctrl+P) no longer prints the same document twice: the button says \"Printing…\" until the printer answers, a second try shows a calm line, and printing another copy within seconds asks first."
+        },
+        {
+          "kind": "fix",
+          "area": "program",
+          "ar": "على الشاشات الصغيرة (زي ١٣٦٦×٧٦٨ بتكبير ١٢٥٪) دفتر بيفتح مكبّر على الشاشة كلها بدل ما يطلع جزء صغير منه برّه الشاشة.",
+          "en": "On small screens (such as 1366×768 at 125%), Daftr now opens maximized instead of a pixel or two past the screen's edge."
+        },
+        {
+          "kind": "security",
+          "area": "users",
+          "ar": "لم يعد دفتر يعمل إذا شُغِّل بخيار يفتح أدوات المطوّرين عن بُعد، فلا يستطيع برنامج آخر على الجهاز التحكم في نوافذه بهذه الطريقة.",
+          "en": "Daftr now refuses to start when it is launched with an option that opens its developer tools to remote control, so no other program on the PC can drive its windows that way."
+        }
+      ]
+    }
+  ]
+}

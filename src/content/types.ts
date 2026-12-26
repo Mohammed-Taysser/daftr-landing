@@ -16,8 +16,9 @@ export type Content = {
   home: string;
   switchTo: { href: string; label: string; lang: string };
   guideHref: string;
+  whatsNewHref: string;
   brand: string;
-  nav: { day: string; safe: string; download: string; faq: string; guide: string };
+  nav: { day: string; safe: string; download: string; faq: string; guide: string; whatsNew: string };
   hero: {
     eyebrow: string;
     h1a: string;
@@ -97,5 +98,18 @@ export type Content = {
     mailH: string;
     mailP: string;
   };
-  footer: { line1: string; line2: string; guide: string; notes: string; download: string };
+  footer: { line1: string; line2: string; guide: string; whatsNew: string; notes: string; download: string };
+  whatsNew: {
+    title: string;
+    description: string;
+    all: string;
+    filters: string;
+    area: string;
+    version: string;
+    changes: string; // {n}
+    emptyTitle: string;
+    emptyKindArea: string; // {kind} {area}
+    emptyOther: string;
+    clear: string;
+  };
 };

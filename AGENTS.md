@@ -21,7 +21,7 @@ Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScrip
 | `pnpm check` | `scripts/check-site.mjs` on `out/`: lang and dir, broken links and assets, image size and alt, banned words, raw colours. `--release` also fails on release placeholders |
 | `pnpm fill-release` | Fill `src/release.ts` from a release's `SHA256SUMS` |
 
-Layout: `src/app/(ar)/` is `/` (`lang="ar" dir="rtl"`), `src/app/(en)/en/` is `/en/`, each with its own root layout. Copy lives in `src/content/ar.ts` and `en.ts`; one component, `src/components/Landing.tsx`, renders both. `public/guide`, `public/en/guide` and `public/assets` are the user guide built by the Daftr repo (`pnpm guide:web`); do not edit them by hand.
+Layout: `src/app/(ar)/` is `/` (`lang="ar" dir="rtl"`), `src/app/(en)/en/` is `/en/`, each with its own root layout. Copy lives in `src/content/ar.ts` and `en.ts`; one component, `src/components/Landing.tsx`, renders both. `public/guide`, `public/en/guide` and `public/assets` are the user guide built by the Daftr repo (`pnpm guide:web`); do not edit them by hand. The same goes for `src/data/whats-new.json`, built by the Daftr repo's `scripts/build-whats-new.mjs`.
 
 ## 3. Copy: human, true, Arabic first
 
