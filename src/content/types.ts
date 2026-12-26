@@ -17,7 +17,7 @@ export type Content = {
   switchTo: { href: string; label: string; lang: string };
   guideHref: string;
   brand: string;
-  nav: { day: string; safe: string; free: string; download: string; faq: string };
+  nav: { day: string; safe: string; download: string; faq: string; guide: string };
   hero: {
     eyebrow: string;
     h1a: string;

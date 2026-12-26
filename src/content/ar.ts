@@ -11,7 +11,7 @@ export const ar: Content = {
   switchTo: { href: '/en/', label: 'English', lang: 'en' },
   guideHref: '/guide/',
   brand: 'دَفتر',
-  nav: { day: 'يومك مع دفتر', safe: 'البيانات', free: 'مجاني', download: 'التحميل', faq: 'أسئلة' },
+  nav: { day: 'يومك مع دفتر', safe: 'البيانات', download: 'التحميل', faq: 'أسئلة', guide: 'دليل المستخدم' },
   hero: {
     eyebrow: 'للمكتبات وأدوات القرطاسية في مصر',
     h1a: 'كاشير ومخزن لمكتبتك، يعمل ',

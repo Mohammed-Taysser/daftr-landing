@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.mjs",
-    "fill-release": "node scripts/fill-release.mjs"
+    "fill-release": "node scripts/fill-release.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

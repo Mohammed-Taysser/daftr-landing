@@ -62,9 +62,9 @@ export function Landing({ c }: { c: Content }) {
             <nav aria-label={c.brand}>
               <a href="#day">{c.nav.day}</a>
               <a href="#safe">{c.nav.safe}</a>
-              <a href="#free">{c.nav.free}</a>
               <a href="#download">{c.nav.download}</a>
               <a href="#faq">{c.nav.faq}</a>
+              <a href={c.guideHref}>{c.nav.guide}</a>
             </nav>
             <a className="lang-switch" href={c.switchTo.href} hrefLang={c.switchTo.lang} lang={c.switchTo.lang}>
               {c.switchTo.label}

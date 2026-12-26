@@ -11,7 +11,7 @@ export const en: Content = {
   switchTo: { href: '/', label: 'العربية', lang: 'ar' },
   guideHref: '/en/guide/',
   brand: 'Daftr',
-  nav: { day: 'A day with Daftr', safe: 'Your data', free: 'Free', download: 'Download', faq: 'FAQ' },
+  nav: { day: 'A day with Daftr', safe: 'Your data', download: 'Download', faq: 'FAQ', guide: 'User guide' },
   hero: {
     eyebrow: 'For bookshops and stationery shops in Egypt',
     h1a: 'A till and a stockroom for your shop. ',

@@ -31,5 +31,23 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/guide/index.html",
+      "destination": "/guide/"
+    },
+    {
+      "source": "/en/guide/index.html",
+      "destination": "/en/guide/"
+    },
+    {
+      "source": "/guide/:page.html",
+      "destination": "/guide/:page/"
+    },
+    {
+      "source": "/en/guide/:page.html",
+      "destination": "/en/guide/:page/"
+    }
   ]
 }
