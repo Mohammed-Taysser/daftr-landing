@@ -172,7 +172,7 @@ export const en: Content = {
       ['Can I move to a new PC?', 'Yes. Back up to a USB stick together with its key file, install Daftr on the new PC, and restore the backup with your Recovery Key.'],
       ['What if an update fails?', `Before an update, Daftr takes a backup and checks it. If the new version doesn't work, Daftr puts that backup back and the screen tells you so. Press "Reinstall", and the previous version comes back with your data as it was.`],
       ['Which printers and scanners?', 'Any USB scanner that types like a keyboard. For receipts, a 58 or 80 mm thermal printer from the system driver. For labels, a label printer or sticky A4 sheets. We have not published a list of tested models yet.'],
-      ['I forgot the owner password.', 'Reset it with the Recovery Key you saved at setup. That is why you keep it.'],
+      ['I forgot the owner password.', 'Reset it with the Recovery Key you saved at setup. If the key is lost too and your shop is registered with us, we call you and give you a code that works once. Register now, while you can still sign in: the steps are in the user guide, under "Forgot the owner password".'],
     ],
   },
   help: {
