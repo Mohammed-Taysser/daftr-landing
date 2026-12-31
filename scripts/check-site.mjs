@@ -1,4 +1,5 @@
 // `pnpm check [--release]`: reads out/ and fails on a broken page. Run `pnpm build` first.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -114,6 +115,41 @@ for (const f of walk(join(ROOT, 'src')).filter((p) => /\.(css|tsx?)$/.test(p) &&
     if (RAW_COLOUR.test(line)) fail(`${relative(ROOT, f)}:${i + 1}`, 'raw colour outside src/styles/tokens.css');
   });
 }
+
+// Our apt repository (public/apt, signed in the Daftr repo) must describe the .deb that src/release.ts links.
+const APT = join(ROOT, 'public/apt');
+const APT_FILES = ['InRelease', 'Packages', 'Release', 'Release.gpg', 'daftr-archive-keyring.gpg', 'daftr.sources'];
+
+function checkApt() {
+  const found = readdirSync(APT);
+  for (const name of APT_FILES) if (!found.includes(name)) fail('public/apt', `missing ${name}`);
+  for (const name of found) if (!APT_FILES.includes(name)) fail('public/apt', `must not be published: ${name}`);
+  if (!APT_FILES.every((name) => found.includes(name))) return;
+
+  const source = readFileSync(join(ROOT, 'src/release.ts'), 'utf8');
+  const deb = source.match(/\bdeb: \{ name: '([^']+)', sizeBytes: (\d+), sha256: '([0-9a-f]{64})'/);
+  if (!deb) return fail('src/release.ts', 'no filled .deb to compare public/apt with');
+  const version = source.match(/version: '([^']+)'/)[1];
+
+  const packages = readFileSync(join(APT, 'Packages'));
+  const stanzas = packages.toString().split('\n\n').filter((s) => s.trim());
+  if (stanzas.length !== 1) return fail('public/apt/Packages', `${stanzas.length} packages, not one`);
+  const fields = Object.fromEntries(stanzas[0].split('\n').map((line) => line.split(': ')));
+  for (const [field, value] of Object.entries({ Version: version, Filename: deb[1], Size: deb[2], SHA256: deb[3] })) {
+    if (fields[field] !== value) fail('public/apt/Packages', `${field} is ${fields[field]}, src/release.ts has ${value}`);
+  }
+
+  const inRelease = readFileSync(join(APT, 'InRelease'), 'utf8');
+  if (!/^NotAutomatic: yes$/m.test(inRelease)) fail('public/apt/InRelease', 'no "NotAutomatic: yes": apt upgrade would replace Daftr');
+  const listed = ` ${createHash('sha256').update(packages).digest('hex')} +${packages.length} Packages$`;
+  if (!new RegExp(listed, 'm').test(inRelease)) fail('public/apt/InRelease', 'signed for another Packages file');
+}
+
+// Until the repository is published, no page may send a shop to it.
+const APT_REPOSITORY_WORDS = /apt(-get)? install daftr(?![_\w-])|daftr\.sources|daftr-archive-keyring/;
+
+if (existsSync(APT)) checkApt();
+else for (const f of htmlFiles) if (APT_REPOSITORY_WORDS.test(readFileSync(f, 'utf8'))) fail(relative(OUT, f), 'speaks of the apt repository, but there is no public/apt');
 
 if (process.argv.includes('--release')) {
   const rel = readFileSync(join(ROOT, 'src/release.ts'), 'utf8');

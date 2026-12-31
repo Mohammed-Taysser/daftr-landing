@@ -30,9 +30,29 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/apt/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/apt/daftr_:version(\\d+\\.\\d+\\.\\d+)_amd64.deb",
+      "destination": "https://github.com/Mohammed-Taysser/daftr-landing/releases/download/v$1/daftr_$1_amd64.deb",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/apt/:file(InRelease|Release|Packages)/",
+      "destination": "/apt/:file"
+    },
     {
       "source": "/guide/index.html",
       "destination": "/guide/"
