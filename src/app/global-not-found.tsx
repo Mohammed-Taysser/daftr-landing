@@ -2,7 +2,7 @@ import '../styles/tokens.css';
 import '../styles/fonts.css';
 import '../styles/site.css';
 
-export const metadata = { title: 'دَفتر · 404' };
+export const metadata = { title: 'دفتر · 404', robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

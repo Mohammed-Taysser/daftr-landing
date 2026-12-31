@@ -1,5 +1,5 @@
 /* Written by scripts/brand-guide.mjs from src/styles/. */
-:root{--art-navy: #1b3f78;--art-blue: #4a7fd1;--art-sky: #c3dafb;--art-paper: #fff;--art-gold: #f2b51c;--art-gold-deep: #c98a10;--art-gold-soft: #ffe3a3;--art-green: #2f9e62;--art-mint: #a9e2c2;}
+:root{--art-navy: #1b3f78;--art-blue: #4a7fd1;--art-sky: #c3dafb;--art-paper: #fff;--art-gold: #f2b51c;--art-gold-deep: #c98a10;--art-gold-soft: #ffe3a3;--art-green: #2f9e62;--art-mint: #a9e2c2;--art-skin: #f0c39c;--art-skin-deep: #c98f63;--art-hair: #3b2b26;--art-blush: #e88f76;}
 /* How Daftr's drawings (src/art.ts) move. The guide's pages get this file too: scripts/brand-guide.mjs
    copies it into public/guide-art.css. A drawing comes in piece by piece when it is first seen; its
    own part moves whenever the drawing, or the row, card or button around it, is pointed at. */
@@ -28,7 +28,7 @@
   .art>:nth-child(4){--wait:.21s}
   .art>:nth-child(n+5){--wait:.28s}
   /* The first animation stays in the list, so leaving does not start it again. */
-  :is(.art:hover,:is(.safe-list li,.req .row,.help-cards>div,.stops button,.slip,.faq h2,summary):is(:hover,:focus-visible) .art)>[class^=go-]{animation:var(--in,none) .5s cubic-bezier(.16,1,.3,1) var(--wait,0s) backwards,var(--move)}
+  :is(.art:hover,:is(.safe-list li,.specs>div,.help-guide,.help-write,.stops button,.slip,.chat-head,.wn-side button,.wn-version h3,summary):is(:hover,:focus-visible) .art)>[class^=go-]{animation:var(--in,none) .5s cubic-bezier(.16,1,.3,1) var(--wait,0s) backwards,var(--move)}
 }
 @keyframes piece{from{opacity:0;scale:.6;translate:0 6px}}
 @keyframes go-scan{25%{translate:0 -8px}75%{translate:0 8px}}

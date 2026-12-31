@@ -167,3 +167,5 @@ export const ART = {
 } satisfies Record<string, readonly string[]>;
 
 export type ArtName = keyof typeof ART;
+/** The stops of the shop's day. */
+export type SlipIcon = 'till' | 'receipt' | 'stock' | 'buy' | 'book' | 'drawer' | 'numbers';

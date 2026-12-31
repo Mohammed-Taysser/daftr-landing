@@ -1,17 +1,7 @@
-import type { ArtName } from '../art';
-
-export type Shot = {
-  file: string;
-  alt: string;
-  caption: string;
-  w: number;
-  h: number;
-  /** The part of the picture that is shown, in its own pixels. */
-  view: { x: number; y: number; w: number; h: number };
-};
+import type { SlipIcon } from '../art';
 
 export type Slip = {
-  icon: ArtName;
+  icon: SlipIcon;
   /** The stop's name on the ruler. */
   short: string;
   id: string;
@@ -19,7 +9,7 @@ export type Slip = {
   note: string;
   title: string;
   body: string;
-  shot: Shot;
+  guide: string; // the guide's page with the real screen
 };
 
 export type Content = {
@@ -57,22 +47,48 @@ export type Content = {
     totalValue: string;
     foot: string;
   };
-  day: { eyebrow: string; h2: string; lead: string; slips: Slip[]; before: string; next: string; pause: string; play: string };
+  day: { eyebrow: string; h2: string; lead: string; slips: Slip[]; before: string; next: string; pause: string; play: string;
+    real: string;
+    scenes: {
+      currency: string;
+      notebook: string;
+      pen: string;
+      till: { total: string; paid: string; change: string };
+      receipt: { shop: string };
+      stock: { stapler: string; ruler: string; gone: string; low: string; fine: string; draft: string };
+      buy: { invoice: string; came: string; onShelf: string; received: string };
+      book: { title: string; absent: string; asked: string; deposit: string; day: string; today: string; call: string; came: string };
+      drawer: { expected: string; counted: string; match: string };
+      numbers: { week: string; best: string; still: string };
+    };
+  };
   safe: {
     eyebrow: string;
     h2: string;
     lead: string;
     items: { h: string; p: string }[];
-    shot: { file: string; alt: string; caption: string; w: number; h: number };
+    note: string;
+    languages: string;
+    other: string;
+    shot: { file: string; alt: string; w: number; h: number };
   };
-  os: { eyebrow: string; h2: string; lead: string; chips: { text: string; lang?: string }[] };
   free: { eyebrow: string; mark: string; rest: string; lead: string; strong: string };
   download: {
     eyebrow: string;
     h2: string;
     lead: string;
-    windows: { h: string; sub: string; btn: string };
-    linux: { h: string; sub: string; deb: string; appImage: string };
+    windows: { h: string; title: string; sub: string; btn: string; steps: [string, string]; see: string };
+    linux: { h: string; title: string; sub: string; deb: string; steps: [string, string]; other: string; appImage: string };
+    start: string; // the last step on both systems
+    stub: string;
+    version: string;
+    date: string;
+    account: string;
+    none: string;
+    internet: string;
+    once: string;
+    phone: string;
+    share: string;
     verify: string;
     copy: string;
     copied: string;
@@ -96,20 +112,27 @@ export type Content = {
   req: {
     eyebrow: string;
     h2: string;
-    rows: [string, string][];
+    lead: string;
+    rows: { what: string; value: string; note: string }[];
     no: string;
   };
-  faq: { eyebrow: string; h2: string; items: [string, string][] };
+  faq: { eyebrow: string; h2: string; lead: string; ask: string; items: [string, string][] };
   help: {
     eyebrow: string;
     h2: string;
     guideH: string;
     guideP: string;
     guideBtn: string;
+    quick: { page: string; label: string }[];
     mailH: string;
     mailP: string;
+    whatsapp: string;
+    mailBtn: string;
+    hello: string; // {v}: the message's first line, and the letter's subject
+    ready: string;
+    have: [string, string, string];
   };
-  footer: { line1: string; line2: string; guide: string; whatsNew: string; notes: string; download: string };
+  footer: { line1: string; guide: string; whatsNew: string; notes: string; download: string };
   whatsNew: {
     title: string;
     description: string;

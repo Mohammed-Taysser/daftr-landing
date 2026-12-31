@@ -10,7 +10,8 @@ const BANNED = [
   'seamless', 'revolutionize', 'empower', 'unlock', 'effortless', 'elevate', 'cutting-edge',
   'next-generation', 'game-changer', 'supercharge', 'ثورة', 'الجيل القادم', 'حلول متكاملة',
 ];
-const EXTERNAL_LINK_HOSTS = ['github.com'];
+const ORIGIN = readFileSync(join(ROOT, 'src/site.ts'), 'utf8').match(/url: '([^']+)'/)[1];
+const EXTERNAL_LINK_HOSTS = ['github.com', 'wa.me'];
 
 const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
@@ -27,7 +28,7 @@ const walk = (dir) =>
   });
 
 const files = walk(OUT);
-const htmlFiles = files.filter((f) => f.endsWith('.html') && !/404\.html$|_not-found/.test(f));
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !/404(\.html|\/index\.html)$|_not-found/.test(f));
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'))?.[2] ?? tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'))?.[3];
 const hasAttr = (tag, name) => new RegExp(`\\s${name}(\\s|=|/?>)`, 'i').test(tag);
 
@@ -66,7 +67,21 @@ for (const file of htmlFiles) {
     if (href?.startsWith('#') && href.length > 1 && !ids.has(href.slice(1))) fail(rel, `missing anchor target: ${href}`);
   }
   for (const [tag] of html.matchAll(/<(?:script|source|iframe|video|audio)\s[^>]*>/gi)) checkUrl(file, attr(tag, 'src'), 'asset');
-  for (const [tag] of html.matchAll(/<link\s[^>]*>/gi)) checkUrl(file, attr(tag, 'href'), 'asset');
+  for (const [tag] of html.matchAll(/<link\s[^>]*>/gi)) {
+    const href = attr(tag, 'href');
+    const isAddress = /\srel="(canonical|alternate)"/.test(tag);
+    if (isAddress && !href.startsWith(`${ORIGIN}/`)) fail(rel, `not an address of this site: ${href}`);
+    checkUrl(file, isAddress ? href.slice(ORIGIN.length) : href, isAddress ? 'address' : 'asset');
+  }
+  const head = html.slice(0, html.indexOf('</head>'));
+  const title = head.match(/<title>([^<]*)/)?.[1] ?? '';
+  const about = head.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  if (title.length < 8 || title.length > 75) fail(rel, `title of ${title.length} characters`);
+  if (about.length < 50 || about.length > 170) fail(rel, `description of ${about.length} characters`);
+  for (const [part, found] of [['canonical', /rel="canonical"/], ['ar', /hreflang="ar"/i], ['en', /hreflang="en"/i], ['x-default', /hreflang="x-default"/i], ['share picture', /property="og:image"/]]) {
+    if (!found.test(head)) fail(rel, `head without ${part}`);
+  }
+  if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(rel, 'not exactly one h1');
   for (const [tag] of html.matchAll(/<img\s[^>]*>/gi)) {
     checkUrl(file, attr(tag, 'src'), 'image');
     if (!PAGES.includes(rel)) continue; // the guide is built by the Daftr repo
@@ -89,6 +104,9 @@ for (const page of PAGES) {
   for (const word of BANNED) if (text.includes(word.toLowerCase())) fail(page, `banned word: ${word}`);
   if (HOMES.includes(page) && !html.includes('mailto:')) fail(page, 'no support email link');
 }
+
+if (!readFileSync(join(OUT, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt', 'no sitemap of this site');
+for (const [, url] of readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)/g)) if (!resolveTarget(OUT, url.slice(ORIGIN.length))) fail('sitemap.xml', `no page: ${url}`);
 
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i;
 for (const f of walk(join(ROOT, 'src')).filter((p) => /\.(css|tsx?)$/.test(p) && !p.endsWith('tokens.css'))) {

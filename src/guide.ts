@@ -1,7 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Counted while building, so the number follows the guide when it is copied in again.
-export const guidePageCount = readdirSync(join(process.cwd(), 'public', 'guide')).filter(
-  (name) => name.endsWith('.html') && name !== 'index.html',
-).length;
+// Read while building, so the menu's number and the sitemap follow the guide when it is copied in again.
+export const guidePages = readdirSync(join(process.cwd(), 'public', 'guide'))
+  .filter((name) => name.endsWith('.html') && name !== 'index.html')
+  .map((name) => name.replace('.html', ''));
+
+export const guidePageCount = guidePages.length;

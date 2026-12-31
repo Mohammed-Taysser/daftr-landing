@@ -1,58 +1,53 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { release, urls, type ReleaseFile } from '../release';
+import { release, urls } from '../release';
 import { site } from '../site';
 import type { Content } from '../content/types';
-import { CopyButton } from './CopyButton';
 import { Footer, TopBar } from './Chrome';
 import { DaySlider } from './DaySlider';
+import { Download } from './Download';
+import { HeroPaper } from './HeroPaper';
 import { Marker } from './oh';
 import { Seen } from './Seen';
-import { Art, Keycaps, PriceTag } from './StationeryArt';
+import { Art, Face, PriceTag } from './StationeryArt';
 
 const SAFE_ART = ['pc', 'copies', 'key', 'lock'] as const;
 const REQ_ART = ['system', 'cpu', 'memory', 'disk', 'screen', 'scanner'] as const;
-const KEYS = { ar: ['د', 'ف', 'ت', 'ر'], en: ['D', 'a', 'f', 't', 'r'] };
 
 const fill = (s: string) => s.replaceAll('{v}', release.version);
-// Latin digits in both languages, like the version beside it.
-const mb = (bytes: number | null, locale: 'ar' | 'en') =>
-  bytes === null ? '—' : `${Math.round(bytes / 1_048_576)} ${locale === 'ar' ? 'ميجابايت' : 'MB'}`;
-
 function Ltr({ children }: { children: ReactNode }) {
   return <bdi dir="ltr">{children}</bdi>;
 }
 
-/** Keeps `.exe` and `.deb` in one piece inside Arabic, the dot included. */
-function Extensions({ children }: { children: string }) {
-  return children.split(/(\.exe|\.deb)/).map((part, i) => (i % 2 ? <Ltr key={i}>{part}</Ltr> : part));
-}
-
-function Verify({ c, files }: { c: Content; files: ReleaseFile[] }) {
-  return (
-    <details className="verify">
-      <summary>{c.download.verify}</summary>
-      {files.map(({ name, sha256 }) => (
-        <div key={name}>
-          <span className="mini"><Ltr>{name}</Ltr></span>
-          <div className="sha">
-            <code>{sha256 ?? c.download.pending}</code>
-            {sha256 ? <CopyButton text={sha256} label={c.download.copy} done={c.download.copied} /> : null}
-          </div>
-        </div>
-      ))}
-    </details>
-  );
-}
-
 export function Landing({ c }: { c: Content }) {
-  const { files } = release;
-  const mailto = `mailto:${site.supportEmail}`;
+  const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(c.help.hello))}`;
+  const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(fill(c.help.hello))}`;
   const d = c.download;
+
+  // Only what the page says too. No ratings: there are none to give.
+  const facts = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: c.brand,
+    alternateName: c.locale === 'ar' ? 'Daftr' : 'دفتر',
+    description: c.description,
+    url: new URL(c.home, site.url).href,
+    image: new URL('/icon-256.png', site.url).href,
+    screenshot: new URL(`/shots/${c.locale}/${c.safe.shot.file}.webp`, site.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows 10, Windows 11, Ubuntu 22.04, Ubuntu 24.04, Linux Mint 21, Linux Mint 22',
+    softwareVersion: release.version,
+    ...(release.date ? { datePublished: release.date } : {}),
+    downloadUrl: urls.download(release.files.windows.name),
+    inLanguage: ['ar', 'en'],
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' },
+  };
 
   return (
     <>
-      <header>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(facts).replaceAll('<', '\\u003c') }} />
+      <header className="home-head">
+        <HeroPaper />
         <TopBar c={c} />
         <div className="wrap hero-b">
           <div>
@@ -110,16 +105,43 @@ export function Landing({ c }: { c: Content }) {
             <span className="eyebrow">{c.day.eyebrow}</span>
             <h2>{c.day.h2}</h2>
             <p className="lead">{c.day.lead}</p>
-            <DaySlider day={c.day} locale={c.locale} dir={c.dir} />
+            <DaySlider c={c} />
           </div>
         </div>
 
         <div className="band white" id="safe">
-          <Seen className="wrap b-two">
-            <div>
-              <span className="eyebrow">{c.safe.eyebrow}</span>
-              <h2>{c.safe.h2}</h2>
-              <p className="lead">{c.safe.lead}</p>
+          <Seen className="wrap">
+            <span className="eyebrow">{c.safe.eyebrow}</span>
+            <h2>{c.safe.h2}</h2>
+            <p className="lead">{c.safe.lead}</p>
+            <div className="safe-row">
+              <figure className="monitor">
+                <span className="note">{c.safe.note}</span>
+                <input className="sr-only" type="radio" name="tongue" id="tongue-ar" defaultChecked={c.locale === 'ar'} />
+                <input className="sr-only" type="radio" name="tongue" id="tongue-en" defaultChecked={c.locale === 'en'} />
+                <div className="monitor-screen">
+                  {(['ar', 'en'] as const).map((tongue) => (
+                    <Image
+                      key={tongue}
+                      className={`in-${tongue}`}
+                      src={`/shots/${tongue}/${c.safe.shot.file}.webp`}
+                      alt={tongue === c.locale ? c.safe.shot.alt : c.safe.other}
+                      width={c.safe.shot.w}
+                      height={c.safe.shot.h}
+                      loading="lazy"
+                      unoptimized
+                    />
+                  ))}
+                </div>
+                <i className="monitor-foot" />
+                <figcaption>
+                  <span className="os-tabs tongues">
+                    <label htmlFor="tongue-ar" lang="ar">العربية</label>
+                    <label htmlFor="tongue-en" lang="en">English</label>
+                  </span>
+                  <span className="mini">{c.safe.languages}</span>
+                </figcaption>
+              </figure>
               <ul className="safe-list">
                 {c.safe.items.map((i, n) => (
                   <li key={i.h}>
@@ -131,35 +153,6 @@ export function Landing({ c }: { c: Content }) {
                   </li>
                 ))}
               </ul>
-            </div>
-            <figure className="shot" style={{ marginBlockStart: 60, maxInlineSize: c.safe.shot.w }}>
-              <Image
-                src={`/shots/${c.locale}/${c.safe.shot.file}.webp`}
-                alt={c.safe.shot.alt}
-                width={c.safe.shot.w}
-                height={c.safe.shot.h}
-                loading="lazy"
-                unoptimized
-              />
-              <figcaption className="mini" style={{ padding: '10px 14px' }}>{c.safe.shot.caption}</figcaption>
-            </figure>
-          </Seen>
-        </div>
-
-        <div className="band light" id="os">
-          <Seen className="wrap">
-            <div className="head-row">
-              <div>
-                <span className="eyebrow">{c.os.eyebrow}</span>
-                <h2>{c.os.h2}</h2>
-                <p className="lead" style={{ marginBlockEnd: 22 }}>{c.os.lead}</p>
-              </div>
-              <Keycaps letters={KEYS[c.locale]} />
-            </div>
-            <div className="chips">
-              {c.os.chips.map((chip) => (
-                <span key={chip.text} className="chip" lang={chip.lang}>{chip.text}</span>
-              ))}
             </div>
           </Seen>
         </div>
@@ -183,39 +176,7 @@ export function Landing({ c }: { c: Content }) {
               <span className="eyebrow">{d.eyebrow}</span>
               <h2 id="h-dl">{d.h2}</h2>
               <p className="lead">{fill(d.lead)}</p>
-              <div className="dl-grid" style={{ marginBlockStart: 28 }}>
-                <article className="dl-card">
-                  <h3>{d.windows.h}</h3>
-                  <p className="sub"><Extensions>{d.windows.sub}</Extensions></p>
-                  <div className="dl-files">
-                    <div>
-                      <a className="btn-dl" href={urls.download(files.windows.name)}>{d.windows.btn}</a>
-                      <span className="mini">{release.version} · {mb(files.windows.sizeBytes, c.locale)}</span>
-                    </div>
-                  </div>
-                  <Verify c={c} files={[files.windows]} />
-                </article>
-                <article className="dl-card">
-                  <h3>{d.linux.h}</h3>
-                  <p className="sub">{d.linux.sub}</p>
-                  <div className="dl-files">
-                    <div>
-                      <a className="btn-dl navy" href={urls.download(files.deb.name)}><span><Extensions>{d.linux.deb}</Extensions></span></a>
-                      <span className="mini">{release.version} · {mb(files.deb.sizeBytes, c.locale)}</span>
-                    </div>
-                    <div>
-                      <a className="btn-dl quiet" href={urls.download(files.appImage.name)}>{d.linux.appImage}</a>
-                      <span className="mini">{release.version} · {mb(files.appImage.sizeBytes, c.locale)}</span>
-                    </div>
-                  </div>
-                  <Verify c={c} files={[files.deb, files.appImage]} />
-                </article>
-              </div>
-              <p style={{ marginBlockStart: 22 }}>
-                <a className="notes-link" href={urls.notes}>{fill(d.notes)}</a>
-                {' · '}
-                <a className="notes-link" href={urls.checksums}>{d.checksums}</a>
-              </p>
+              <Download c={c} />
             </section>
           </div>
         </div>
@@ -251,31 +212,47 @@ export function Landing({ c }: { c: Content }) {
         </div>
 
         <div className="band white">
-          <Seen className="wrap b-two">
-            <div>
-              <section id="req" className="req" aria-labelledby="h-rq">
-                <span className="eyebrow">{c.req.eyebrow}</span>
-                <h2 id="h-rq">{c.req.h2}</h2>
-                <dl style={{ marginBlockStart: 18 }}>
-                  {c.req.rows.map(([k, v], n) => (
-                    <div className="row" key={k}><dt><Art name={REQ_ART[n % REQ_ART.length]!} />{k}</dt><dd>{v}</dd></div>
-                  ))}
-                </dl>
-                <p className="no">{c.req.no}</p>
-              </section>
-            </div>
-            <div>
-              <section id="faq" className="faq" aria-labelledby="h-fq">
+          <Seen className="wrap">
+            <section id="req" aria-labelledby="h-rq">
+              <span className="eyebrow">{c.req.eyebrow}</span>
+              <h2 id="h-rq">{c.req.h2}</h2>
+              <p className="lead">{c.req.lead}</p>
+              <dl className="specs">
+                {c.req.rows.map(({ what, value, note }, n) => (
+                  <div key={what}>
+                    <Art name={REQ_ART[n % REQ_ART.length]!} />
+                    <dt>{what}</dt>
+                    <dd><b>{value}</b>{note}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="not-for">{c.req.no}</p>
+            </section>
+          </Seen>
+        </div>
+
+        <div className="band warm">
+          <Seen className="wrap">
+            <section id="faq" className="chat" aria-labelledby="h-fq">
+              <div className="chat-head">
+                <Art name="question" />
                 <span className="eyebrow">{c.faq.eyebrow}</span>
-                <h2 id="h-fq" style={{ marginBlockEnd: 14 }}><Art name="question" />{c.faq.h2}</h2>
+                <h2 id="h-fq">{c.faq.h2}</h2>
+                <p>{c.faq.lead}</p>
+                <a className="link-quiet" href="#help">{c.faq.ask}</a>
+              </div>
+              <div className="chat-talk">
                 {c.faq.items.map(([q, a], i) => (
-                  <details key={q} open={i === 0}>
-                    <summary>{q}</summary>
-                    <p>{a}</p>
+                  <details key={q} name="faq" open={i === 0}>
+                    <summary><Face n={i} /><span>{q}</span></summary>
+                    <div className="answer">
+                      <p>{a}</p>
+                      <Image src="/icon.svg" alt="" width={44} height={44} unoptimized />
+                    </div>
                   </details>
                 ))}
-              </section>
-            </div>
+              </div>
+            </section>
           </Seen>
         </div>
 
@@ -284,24 +261,34 @@ export function Landing({ c }: { c: Content }) {
             <section id="help" aria-labelledby="h-hp">
               <span className="eyebrow">{c.help.eyebrow}</span>
               <h2 id="h-hp" style={{ marginBlockEnd: 22 }}>{c.help.h2}</h2>
-              <div className="help-cards">
-                <div>
+              <div className="help-desk">
+                <div className="help-guide">
                   <Art name="book" />
                   <h3>{c.help.guideH}</h3>
                   <p>{c.help.guideP}</p>
-                  <p style={{ marginBlockStart: 10 }}>
-                    <a className="btn-dl navy" href={c.guideHref}>{c.help.guideBtn}</a>
-                  </p>
+                  <ul>
+                    {c.help.quick.map(({ page, label }) => (
+                      <li key={page}><a href={c.guideHref.replace('index', page)}>{label}</a></li>
+                    ))}
+                  </ul>
+                  <a className="btn-dl" href={c.guideHref}>{c.help.guideBtn}</a>
                 </div>
-                <div>
+                <div className="help-write">
                   <Art name="mail" />
                   <h3>{c.help.mailH}</h3>
                   <p>{c.help.mailP}</p>
-                  <p style={{ marginBlockStart: 10 }}>
-                    <a className="link-quiet" href={mailto} dir="ltr" style={{ unicodeBidi: 'isolate', fontSize: 20 }}>
-                      {site.supportEmail}
+                  <p className="ready">{c.help.ready}</p>
+                  <ul>
+                    {c.help.have.map((thing) => <li key={thing}>{thing}</li>)}
+                  </ul>
+                  <div className="help-ways">
+                    <a className="btn-dl whatsapp" href={whatsapp}>
+                      <span>{c.help.whatsapp}<small dir="ltr">{site.whatsapp.replace(/^2(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3')}</small></span>
                     </a>
-                  </p>
+                    <a className="btn-dl quiet" href={mailto}>
+                      <span>{c.help.mailBtn}<small dir="ltr">{site.supportEmail}</small></span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </section>

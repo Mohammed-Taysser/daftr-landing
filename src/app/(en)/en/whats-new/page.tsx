@@ -1,12 +1,8 @@
-import type { Metadata } from 'next';
 import { WhatsNew } from '../../../../components/WhatsNew';
 import { en } from '../../../../content/en';
+import { metaFor } from '../../../layout-shared';
 
-export const metadata: Metadata = {
-  title: en.whatsNew.title,
-  description: en.whatsNew.description,
-  alternates: { languages: { ar: '/whats-new/', en: '/en/whats-new/' } },
-};
+export const metadata = metaFor(en, { ...en.whatsNew, path: 'whats-new/' });
 
 export default function Page() {
   return <WhatsNew c={en} />;

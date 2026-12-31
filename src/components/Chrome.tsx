@@ -12,7 +12,7 @@ export function TopBar({ c, page }: Props) {
   const switchHref = page ? `${c.switchTo.href}whats-new/` : c.switchTo.href;
   const brand = (
     <>
-      <Image className="logo-mark" src="/icon.svg" alt="" width={40} height={40} unoptimized />
+      <Image className="logo-mark" src="/icon.svg" alt="" width={40} height={40} loading="eager" unoptimized />
       <span style={{ fontSize: 30 }}>{c.brand}</span>
     </>
   );
@@ -63,7 +63,7 @@ export function Footer({ c, page }: Props) {
   return (
     <footer className="b-foot">
       <div className="wrap">
-        <span>{c.footer.line1}<br />{c.footer.line2}</span>
+        <span>{c.footer.line1}</span>
         <span className="links">
           <a href={c.guideHref}>{c.footer.guide}</a>
           <a href={c.whatsNewHref}>{c.footer.whatsNew}</a>

@@ -1,33 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import type { Content, Shot } from '../content/types';
+import type { Content } from '../content/types';
+import { DayScene } from './DayScene';
 import { Art, Pencil } from './StationeryArt';
 
 const STAY_MS = 8000;
-
-/** One part of a screenshot, at or below its own size. */
-function View({ locale, shot }: { locale: Content['locale']; shot: Shot }) {
-  const { x, y, w, h } = shot.view;
-
-  return (
-    <div className="view" dir="ltr" style={{ aspectRatio: `${w} / ${h}`, maxInlineSize: w }}>
-      <Image
-        src={`/shots/${locale}/${shot.file}.webp`}
-        alt={shot.alt}
-        width={shot.w}
-        height={shot.h}
-        loading="lazy"
-        unoptimized
-        style={{
-          inlineSize: `${(shot.w / w) * 100}%`,
-          transform: `translate(${(-x / shot.w) * 100}%, ${(-y / shot.h) * 100}%)`,
-        }}
-      />
-    </div>
-  );
-}
 
 function scrollToSlip(row: HTMLElement | null, index: number, behavior: ScrollBehavior = 'auto') {
   const slip = row?.children[index] as HTMLElement | undefined;
@@ -39,7 +17,8 @@ function scrollToSlip(row: HTMLElement | null, index: number, behavior: ScrollBe
 
 // The day along a ruler. The slips are a row that scrolls and snaps by itself, so a finger, a
 // trackpad and a page without JavaScript all work; the script adds the stops, the pencil and the keys.
-export function DaySlider({ day, locale, dir }: { day: Content['day']; locale: Content['locale']; dir: Content['dir'] }) {
+export function DaySlider({ c }: { c: Content }) {
+  const { day, locale, dir, guideHref: guide } = c;
   const track = useRef<HTMLOListElement>(null);
   const slider = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
@@ -88,11 +67,7 @@ export function DaySlider({ day, locale, dir }: { day: Content['day']; locale: C
     return () => clearTimeout(turn);
   }, [open, last, isPlaying, isHeld, isInView]);
 
-  /** A stop the visitor picked is not taken away from them. */
-  function pick(index: number) {
-    setIsPlaying(false);
-    scrollToSlip(track.current, index);
-  }
+  const pick = (index: number) => scrollToSlip(track.current, index);
 
   return (
     <div
@@ -145,8 +120,10 @@ export function DaySlider({ day, locale, dir }: { day: Content['day']; locale: C
                 <p>{slip.body}</p>
               </div>
               <figure>
-                <View locale={locale} shot={slip.shot} />
-                <figcaption>{slip.shot.caption}</figcaption>
+                <DayScene icon={slip.icon} words={day.scenes} locale={locale} />
+                <figcaption>
+                  <a href={guide.replace('index', slip.guide)} tabIndex={i === open ? undefined : -1}>{day.real}</a>
+                </figcaption>
               </figure>
               <i className="zz" />
             </article>

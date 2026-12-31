@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ART } from '../src/art.ts';
+import { site as SITE } from '../src/site.ts';
 
 const PUBLIC = resolve(import.meta.dirname, '..', 'public');
 const CHAPTERS = [
@@ -19,16 +20,19 @@ const ORDER = CHAPTERS.flatMap(({ pages }) => pages);
 const SITES = [
   {
     folder: 'guide', lang: 'ar', home: '/', brand: 'دَفتر', label: 'الموقع', toHome: 'الصفحة الرئيسية', whatsNew: 'ما الجديد', download: 'التحميل',
+    guide: 'دليل دفتر', about: 'دليل دفتر بالصور: أول تشغيل، والبيع، والمخزون، والورديات، والتقارير، والنسخ الاحتياطي، خطوة بخطوة.',
     chapters: 'فصول الدليل', read: 'قرأت {n} من {all}', done: 'قرأتها', previous: 'السابق', next: 'التالي',
   },
   {
     folder: 'en/guide', lang: 'en', home: '/en/', brand: 'Daftr', label: 'Site', toHome: 'Home page', whatsNew: "What's new", download: 'Download',
+    guide: 'Daftr guide', about: 'The Daftr guide in pictures: first run, selling, stock, shifts, reports and backups, step by step.',
     chapters: 'Chapters of the guide', read: '{n} of {all} read', done: 'Read', previous: 'Back', next: 'Next',
   },
 ];
-const HEAD =
+const STYLES_AND_SCRIPT =
   '<link rel="stylesheet" href="/guide-art.css"><link rel="stylesheet" href="/guide-bar.css"><script src="/guide-bar.js" defer></script>';
 const OLD_HEAD = /(<link rel="stylesheet" href="\/guide-art\.css">)?<link rel="stylesheet" href="\/guide-bar\.css">(<script src="\/guide-bar\.js" defer><\/script>)?/;
+const OLD_FOUND = /<!--found-->.*?<!--\/found-->/s;
 const OLD_BAR = /<div class="site-bar">.*?<!--\/site-bar-->/s;
 const LANGUAGE = /<a href="([^"]+)" hrefLang="(\w+)"[^>]*data-testid="guide-web-language"[^>]*>([^<]+)<\/a>/;
 const TITLE = /data-testid="guide-web-title"[^>]*>([^<]+)</;
@@ -75,6 +79,29 @@ function turnOf(site, open, titles) {
   return `<nav class="lesson-turn" aria-label="${site.previous} / ${site.next}">${side(ORDER[at - 1], site.previous, 'back')}${side(ORDER[at + 1], site.next, 'next')}</nav>`;
 }
 
+/** What search engines read: the page's name, its first paragraph, its address and its twin. */
+function foundBy(html, site, name, titles) {
+  const isIndex = name === 'index.html';
+  const path = `guide/${isIndex ? '' : name}`;
+  const first = [...html.slice(html.indexOf('<article')).matchAll(/<p(?:\s[^>]*)?>(.*?)<\/p>/gs)]
+    .map(([, text]) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+    .find((text) => text.length > 60 && !text.includes('"'));
+  const about = isIndex || !first ? site.about : first.length > 158 ? `${first.slice(0, 157).replace(/\s\S*$/, '')}…` : first;
+  const title = isIndex ? site.guide : `${titles.get(name.replace('.html', ''))} - ${site.guide}`;
+  const url = `${SITE.url}${site.home}${path}`;
+
+  return {
+    title,
+    tags:
+      '<!--found-->' +
+      `<meta name="description" content="${about}"><link rel="canonical" href="${url}">` +
+      `<link rel="alternate" hreflang="ar" href="${SITE.url}/${path}"><link rel="alternate" hreflang="en" href="${SITE.url}/en/${path}"><link rel="alternate" hreflang="x-default" href="${SITE.url}/${path}">` +
+      `<link rel="icon" href="/icon.svg" type="image/svg+xml">` +
+      `<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.url}/share-${site.lang}.png">` +
+      '<!--/found-->',
+  };
+}
+
 function stop(message) {
   console.error(message);
   process.exit(1);
@@ -96,7 +123,7 @@ for (const site of SITES) {
 
   for (const name of readdirSync(folder).filter((file) => file.endsWith('.html'))) {
     const file = join(folder, name);
-    const html = readFileSync(file, 'utf8').replace(OLD_BAR, '').replace(OLD_HEAD, '');
+    const html = readFileSync(file, 'utf8').replace(OLD_BAR, '').replace(OLD_HEAD, '').replace(OLD_FOUND, '');
 
     if (!LANGUAGE.test(html) || !TITLE.test(html) || !html.includes('<body><div id="root"')) {
       stop(`${site.folder}/${name}: the guide's header changed, so this script must follow it.`);
@@ -113,7 +140,9 @@ for (const site of SITES) {
     const open = name === 'index.html' ? ORDER[0] : name.replace('.html', '');
     const added = `${barOf(html, site)}${courseOf(html, site, open, titles)}${turnOf(site, open, titles)}<!--/site-bar-->`;
 
-    writeFileSync(file, html.replace('</head>', () => `${HEAD}</head>`).replace('<body>', () => `<body>${added}`));
+    const { title, tags } = foundBy(html, site, name, titles);
+
+    writeFileSync(file, html.replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`).replace('</head>', () => `${tags}${STYLES_AND_SCRIPT}</head>`).replace('<body>', () => `<body>${added}`));
     count += 1;
   }
 }

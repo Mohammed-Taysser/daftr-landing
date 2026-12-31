@@ -26,7 +26,7 @@
   .art>:nth-child(4){--wait:.21s}
   .art>:nth-child(n+5){--wait:.28s}
   /* The first animation stays in the list, so leaving does not start it again. */
-  :is(.art:hover,:is(.safe-list li,.req .row,.help-cards>div,.stops button,.slip,.faq h2,summary):is(:hover,:focus-visible) .art)>[class^=go-]{animation:var(--in,none) .5s cubic-bezier(.16,1,.3,1) var(--wait,0s) backwards,var(--move)}
+  :is(.art:hover,:is(.safe-list li,.specs>div,.help-guide,.help-write,.stops button,.slip,.chat-head,.wn-side button,.wn-version h3,summary):is(:hover,:focus-visible) .art)>[class^=go-]{animation:var(--in,none) .5s cubic-bezier(.16,1,.3,1) var(--wait,0s) backwards,var(--move)}
 }
 @keyframes piece{from{opacity:0;scale:.6;translate:0 6px}}
 @keyframes go-scan{25%{translate:0 -8px}75%{translate:0 8px}}
