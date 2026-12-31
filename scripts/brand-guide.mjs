@@ -10,22 +10,22 @@ const PUBLIC = resolve(import.meta.dirname, '..', 'public');
 const CHAPTERS = [
   { art: 'pc', ar: 'البداية والدخول', en: 'Getting started', pages: ['first-run', 'startup-passphrase', 'signing-in', 'pin', 'forgot-owner-password', 'recovery-key'] },
   { art: 'till', ar: 'البيع والزبائن', en: 'Selling and customers', pages: ['selling-on-pos', 'returns-and-exchange', 'customers', 'book-requests'] },
-  { art: 'stock', ar: 'الأصناف والمخزون', en: 'Products and stock', pages: ['products', 'labels', 'stock', 'suppliers', 'purchases', 'purchase-returns'] },
+  { art: 'stock', ar: 'الأصناف والمخزون', en: 'Products and stock', pages: ['products', 'labels', 'stock', 'stock-count', 'suppliers', 'purchases', 'purchase-returns'] },
   { art: 'drawer', ar: 'الدرج والورديات', en: 'The drawer and shifts', pages: ['shifts-and-day-close', 'cash-in-and-out', 'expenses'] },
-  { art: 'numbers', ar: 'التقارير', en: 'Reports', pages: ['reports', 'profit-report'] },
+  { art: 'numbers', ar: 'التقارير', en: 'Reports', pages: ['reports', 'inventory-valuation', 'purchases-and-expenses', 'payments-report', 'profit-report'] },
   { art: 'staff', ar: 'الموظفون والصلاحيات', en: 'Staff and permissions', pages: ['users-and-roles', 'roles-and-permissions', 'audit-log', 'notifications'] },
   { art: 'settings', ar: 'الإعدادات والحماية', en: 'Settings and safety', pages: ['settings-printers-scanner', 'backup-and-restore', 'updating-daftr', 'whats-new', 'troubleshooting'] },
 ];
 const ORDER = CHAPTERS.flatMap(({ pages }) => pages);
 const SITES = [
   {
-    folder: 'guide', lang: 'ar', home: '/', brand: 'دَفتر', label: 'الموقع', toHome: 'الصفحة الرئيسية', whatsNew: 'ما الجديد', download: 'التحميل',
-    guide: 'دليل دفتر', about: 'دليل دفتر بالصور: أول تشغيل، والبيع، والمخزون، والورديات، والتقارير، والنسخ الاحتياطي، خطوة بخطوة.',
+    folder: 'guide', lang: 'ar', locale: 'ar_EG', other: 'en_US', home: '/', brand: 'دَفتر', label: 'الموقع', toHome: 'الصفحة الرئيسية', whatsNew: 'ما الجديد', download: 'التحميل',
+    guide: 'دليل دفتر', indexTitle: 'دليل دفتر: برنامج كاشير للمكتبات خطوة بخطوة', about: 'دليل دفتر بالصور: أول تشغيل، والبيع، والمخزون، والورديات، والتقارير، والنسخ الاحتياطي، خطوة بخطوة.',
     chapters: 'فصول الدليل', read: 'قرأت {n} من {all}', done: 'قرأتها', previous: 'السابق', next: 'التالي',
   },
   {
-    folder: 'en/guide', lang: 'en', home: '/en/', brand: 'Daftr', label: 'Site', toHome: 'Home page', whatsNew: "What's new", download: 'Download',
-    guide: 'Daftr guide', about: 'The Daftr guide in pictures: first run, selling, stock, shifts, reports and backups, step by step.',
+    folder: 'en/guide', lang: 'en', locale: 'en_US', other: 'ar_EG', home: '/en/', brand: 'Daftr', label: 'Site', toHome: 'Home page', whatsNew: "What's new", download: 'Download',
+    guide: 'Daftr guide', indexTitle: 'Daftr user guide: a bookshop POS, step by step', about: 'The Daftr guide in pictures: first run, selling, stock, shifts, reports and backups, step by step.',
     chapters: 'Chapters of the guide', read: '{n} of {all} read', done: 'Read', previous: 'Back', next: 'Next',
   },
 ];
@@ -48,7 +48,7 @@ function barOf(html, site) {
   return (
     '<div class="site-bar">' +
     `<a class="site-brand" href="${site.home}"><img src="/icon.svg" alt="" width="32" height="32"><span>${site.brand}</span></a>` +
-    `<a class="site-guide" href="index.html">${title}</a>` +
+    `<a class="site-guide" href="./">${title}</a>` +
     `<nav aria-label="${site.label}"><a href="${site.home}">${site.toHome}</a>` +
     `<a class="site-wide" href="${site.home}whats-new/">${site.whatsNew}</a>` +
     `<a class="site-wide site-dl" href="${site.home}#download">${site.download}</a>` +
@@ -79,16 +79,19 @@ function turnOf(site, open, titles) {
   return `<nav class="lesson-turn" aria-label="${site.previous} / ${site.next}">${side(ORDER[at - 1], site.previous, 'back')}${side(ORDER[at + 1], site.next, 'next')}</nav>`;
 }
 
-/** What search engines read: the page's name, its first paragraph, its address and its twin. */
+/** What search engines read: the page's name, its first paragraph, its address, its twin and its place. */
 function foundBy(html, site, name, titles) {
-  const isIndex = name === 'index.html';
-  const path = `guide/${isIndex ? '' : name}`;
+  const page = name.replace('.html', '');
+  // The index shows the first page, so both name the index as their one address.
+  const isHome = page === 'index' || page === ORDER[0];
+  const path = `guide/${isHome ? '' : name}`;
   const first = [...html.slice(html.indexOf('<article')).matchAll(/<p(?:\s[^>]*)?>(.*?)<\/p>/gs)]
     .map(([, text]) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
     .find((text) => text.length > 60 && !text.includes('"'));
-  const about = isIndex || !first ? site.about : first.length > 158 ? `${first.slice(0, 157).replace(/\s\S*$/, '')}…` : first;
-  const title = isIndex ? site.guide : `${titles.get(name.replace('.html', ''))} - ${site.guide}`;
+  const about = page === 'index' || !first ? site.about : first.length > 158 ? `${first.slice(0, 157).replace(/\s\S*$/, '')}…` : first;
+  const title = page === 'index' ? site.indexTitle : `${titles.get(page)} - ${site.guide}`;
   const url = `${SITE.url}${site.home}${path}`;
+  const image = `${SITE.url}/share-${site.lang}.png`;
 
   return {
     title,
@@ -97,9 +100,31 @@ function foundBy(html, site, name, titles) {
       `<meta name="description" content="${about}"><link rel="canonical" href="${url}">` +
       `<link rel="alternate" hreflang="ar" href="${SITE.url}/${path}"><link rel="alternate" hreflang="en" href="${SITE.url}/en/${path}"><link rel="alternate" hreflang="x-default" href="${SITE.url}/${path}">` +
       `<link rel="icon" href="/icon.svg" type="image/svg+xml">` +
-      `<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.url}/share-${site.lang}.png">` +
+      `<meta property="og:type" content="article"><meta property="og:site_name" content="${site.brand}"><meta property="og:locale" content="${site.locale}"><meta property="og:locale:alternate" content="${site.other}">` +
+      `<meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:url" content="${url}">` +
+      `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${title}">` +
+      `<meta name="twitter:card" content="summary_large_image">` +
+      factsOf({ site, url, about, isHome, name: isHome ? site.guide : titles.get(page), image }) +
       '<!--/found-->',
   };
+}
+
+/** The page and the way down to it, for search engines. */
+function factsOf({ site, url, about, isHome, name, image }) {
+  const trail = [
+    [site.brand, `${SITE.url}${site.home}`],
+    [site.guide, `${SITE.url}${site.home}guide/`],
+    ...(isHome ? [] : [[name, url]]),
+  ];
+  const facts = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: trail.map(([step, item], at) => ({ '@type': 'ListItem', position: at + 1, name: step, item })) },
+      { '@type': 'TechArticle', headline: name, description: about, url, image, inLanguage: site.lang },
+    ],
+  };
+
+  return `<script type="application/ld+json">${JSON.stringify(facts).replaceAll('<', '\\u003c')}</script>`;
 }
 
 function stop(message) {

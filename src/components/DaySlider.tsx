@@ -122,7 +122,7 @@ export function DaySlider({ c }: { c: Content }) {
               <figure>
                 <DayScene icon={slip.icon} words={day.scenes} locale={locale} />
                 <figcaption>
-                  <a href={guide.replace('index', slip.guide)} tabIndex={i === open ? undefined : -1}>{day.real}</a>
+                  <a href={`${guide}${slip.guide}.html`} tabIndex={i === open ? undefined : -1}>{day.real}</a>
                 </figcaption>
               </figure>
               <i className="zz" />

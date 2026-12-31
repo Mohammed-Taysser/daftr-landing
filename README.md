@@ -25,6 +25,8 @@ TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript suppor
 
 `src/site.ts` holds the site's address. `src/app/layout-shared.ts` writes each page's title, description, canonical, twin language and share picture from it; `src/app/sitemap.ts` lists every page; `pnpm brand-guide` does the same for the guide's pages. **When the domain changes:** change `src/site.ts` and `public/robots.txt`, run `pnpm brand-guide`, build, and `pnpm check` fails on anything left behind. `public/share-ar.png` and `share-en.png` (1200×630) are pictures: make them again when the headline or the screen changes.
 
+Each page has one address. A folder's page ends in `/` (`/guide/`), a guide page in `.html`; `vercel.json` sends the other spellings there. The guide's index shows its first page, so `first-run.html` names the index as its canonical address and is not in the sitemap. `pnpm check` fails on a wrong title, description, canonical, language pair, share picture, heading order, structured data, sitemap, or a link to a second address. To prove ownership to a search console, use its meta tag (`verification` in `metaFor`): a `.html` file in `public/` is not served at its own name on Vercel.
+
 ## What's new
 
 `src/data/whats-new.json` comes from the Daftr repo: `node scripts/build-whats-new.mjs` gathers the released versions' notes into `out/whats-new/whats-new.json` (unreleased notes are never exported). Copy it over `src/data/whats-new.json`; `next build` renders both pages from it. Like the guide, do not edit it by hand: rebuild and copy it again with each release.
@@ -47,7 +49,7 @@ Not published yet: it needs the real signing key. The Daftr repo signs the index
 
 ## Vercel
 
-Vercel builds it with its Next.js preset and default settings; `vercel.json` holds the routing (the guide's pages and `/apt/`), the cache times and the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no cookie and no third-party request; Vercel Web Analytics counts visits anonymously through the site's own origin (owner, 2026-12-25).
+Vercel builds it with its Next.js preset and default settings; `vercel.json` holds the routing (the guide's pages and their other spellings, and `/apt/`), the cache times and the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no cookie and no third-party request; Vercel Web Analytics counts visits anonymously through the site's own origin (owner, 2026-12-25).
 
 ## Working with AI agents
 

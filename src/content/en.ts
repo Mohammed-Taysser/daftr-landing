@@ -6,10 +6,10 @@ export const en: Content = {
   dir: 'ltr',
   title: 'Daftr: free offline POS and stock app for bookshops',
   description:
-    'Point of sale and stock for bookshops and stationery shops in Egypt: barcode sales, book requests and the end of the day. On Windows and Linux, free, with no internet.',
+    'Point of sale and stock for bookshops and stationery shops in Egypt: barcode sales, book requests and closing the day. Windows and Linux, free, no internet.',
   home: '/en/',
   switchTo: { href: '/', label: 'العربية', lang: 'ar' },
-  guideHref: '/en/guide/index.html',
+  guideHref: '/en/guide/',
   whatsNewHref: '/en/whats-new/',
   brand: 'Daftr',
   nav: { menu: 'Menu', day: 'A day with Daftr', safe: 'Your data', download: 'Download', faq: 'FAQ', guide: 'User guide', whatsNew: "What's new" },

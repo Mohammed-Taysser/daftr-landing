@@ -33,6 +33,89 @@ const htmlFiles = files.filter((f) => f.endsWith('.html') && !/404(\.html|\/inde
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'))?.[2] ?? tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'))?.[3];
 const hasAttr = (tag, name) => new RegExp(`\\s${name}(\\s|=|/?>)`, 'i').test(tag);
 
+// What search engines read. Limits: Google cuts a longer title or description to fit the screen.
+const pages = new Map(htmlFiles.map((f) => [relative(OUT, f).replaceAll('\\', '/'), f]));
+const addressOf = (rel) => `${ORIGIN}/${rel.replace(/(^|\/)index\.html$/, '$1')}`;
+// The guide's index shows its first page, so that page names the index as its address.
+const canonicalOf = (rel) => addressOf(rel.replace(/guide\/first-run\.html$/, 'guide/index.html'));
+const twinOf = (rel) => (rel.startsWith('en/') ? rel.slice(3) : `en/${rel}`);
+const seen = { title: new Map(), description: new Map() };
+const linked = new Set();
+
+const metaOf = (head, key) => head.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1] ?? '';
+
+function sizeOfPng(path) {
+  const bytes = readFileSync(path);
+  return `${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`;
+}
+
+function checkFound(rel, html) {
+  const head = html.slice(0, html.indexOf('</head>'));
+  const english = rel.startsWith('en/');
+  const title = head.match(/<title>([^<]*)/)?.[1] ?? '';
+  const description = metaOf(head, 'description');
+  if (title.length < 8 || title.length > 65) fail(rel, `title of ${title.length} characters`);
+  if (description.length < 50 || description.length > 160) fail(rel, `description of ${description.length} characters`);
+  const canonical = head.match(/rel="canonical" href="([^"]*)"/)?.[1];
+  if (canonical !== canonicalOf(rel)) fail(rel, `canonical is ${canonical}, not ${canonicalOf(rel)}`);
+  for (const [kind, text] of Object.entries({ title, description })) {
+    const arabic = text.match(/[\u0621-\u064a]/g)?.length ?? 0;
+    const latin = text.match(/[a-z]/gi)?.length ?? 0;
+    if (english ? arabic > latin : latin > arabic) fail(rel, `${kind} is not in the page's language`);
+    const twin = seen[kind].get(text);
+    if (twin && twin !== canonical) fail(rel, `same ${kind} as ${twin}`);
+    seen[kind].set(text, canonical);
+  }
+
+  const ar = english ? twinOf(rel) : rel;
+  const expected = { ar: canonicalOf(ar), en: canonicalOf(twinOf(ar)), 'x-default': canonicalOf(ar) };
+  for (const [lang, url] of Object.entries(expected)) {
+    const found = head.match(new RegExp(`rel="alternate" hreflang="${lang}" href="([^"]*)"`, 'i'))?.[1];
+    if (found !== url) fail(rel, `hreflang ${lang} is ${found}, not ${url}`);
+  }
+  if (!pages.has(twinOf(rel))) fail(rel, `no page in the other language: ${twinOf(rel)}`);
+  if (/<meta name="robots" content="[^"]*noindex/.test(head)) fail(rel, 'noindex');
+
+  for (const key of ['og:type', 'og:title', 'og:description', 'og:url', 'og:site_name', 'og:locale', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card']) {
+    if (!metaOf(head, key)) fail(rel, `head without ${key}`);
+  }
+  if (metaOf(head, 'og:url') !== canonical) fail(rel, 'og:url is not the canonical address');
+  const picture = join(OUT, metaOf(head, 'og:image').slice(ORIGIN.length));
+  const declared = `${metaOf(head, 'og:image:width')}x${metaOf(head, 'og:image:height')}`;
+  if (!existsSync(picture)) fail(rel, 'the share picture does not exist');
+  else if (sizeOfPng(picture) !== declared) fail(rel, `share picture is ${sizeOfPng(picture)}, the page says ${declared}`);
+
+  const levels = [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+  if (levels.filter((l) => l === 1).length !== 1) fail(rel, 'not exactly one h1');
+  if (levels[0] !== 1 || levels.some((l, i) => i > 0 && l > levels[i - 1] + 1)) fail(rel, `headings out of order: ${levels.join(' ')}`);
+  if (/(^|\/)guide\//.test(rel) && !/<article[\s\S]*?<h1[\s\S]*?<p[\s>]/.test(html)) fail(rel, "the guide's words are not in the HTML");
+
+  const facts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (!facts.length && !rel.endsWith('whats-new/index.html')) fail(rel, 'no structured data');
+  for (const [, json] of facts) {
+    try {
+      JSON.parse(json);
+    } catch {
+      fail(rel, 'structured data is not valid JSON');
+    }
+    // Daftr has no ratings or reviews to give.
+    if (/"(aggregateRating|review|ratingValue)"/.test(json)) fail(rel, 'structured data claims a rating or a review');
+  }
+}
+
+// Internal links name the one address of a page: nothing that redirects.
+function checkLink(file, href) {
+  if (!href || /^([a-z]+:|#|\/\/)/i.test(href)) return;
+  const path = href.split(/[?#]/)[0];
+  if (!path) return;
+  const rel = relative(OUT, file);
+  if (/(^|\/)index\.html$/.test(path)) fail(rel, `link to index.html, not to its folder: ${href}`);
+  const target = resolveTarget(file, path);
+  if (!target) return;
+  if (target.endsWith('index.html') && !/(\/|^\.\.?|index\.html)$/.test(path)) fail(rel, `link without its slash: ${href}`);
+  if (target !== file) linked.add(relative(OUT, target).replaceAll('\\', '/'));
+}
+
 function resolveTarget(fromFile, url) {
   const path = url.split('#')[0].split('?')[0];
   const base = path.startsWith('/') ? join(OUT, path) : resolve(dirname(fromFile), path);
@@ -65,6 +148,7 @@ for (const file of htmlFiles) {
   for (const [tag] of html.matchAll(/<a\s[^>]*>/gi)) {
     const href = attr(tag, 'href');
     checkUrl(file, href, 'a');
+    checkLink(file, href);
     if (href?.startsWith('#') && href.length > 1 && !ids.has(href.slice(1))) fail(rel, `missing anchor target: ${href}`);
   }
   for (const [tag] of html.matchAll(/<(?:script|source|iframe|video|audio)\s[^>]*>/gi)) checkUrl(file, attr(tag, 'src'), 'asset');
@@ -74,18 +158,9 @@ for (const file of htmlFiles) {
     if (isAddress && !href.startsWith(`${ORIGIN}/`)) fail(rel, `not an address of this site: ${href}`);
     checkUrl(file, isAddress ? href.slice(ORIGIN.length) : href, isAddress ? 'address' : 'asset');
   }
-  const head = html.slice(0, html.indexOf('</head>'));
-  const title = head.match(/<title>([^<]*)/)?.[1] ?? '';
-  const about = head.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
-  if (title.length < 8 || title.length > 75) fail(rel, `title of ${title.length} characters`);
-  if (about.length < 50 || about.length > 170) fail(rel, `description of ${about.length} characters`);
-  for (const [part, found] of [['canonical', /rel="canonical"/], ['ar', /hreflang="ar"/i], ['en', /hreflang="en"/i], ['x-default', /hreflang="x-default"/i], ['share picture', /property="og:image"/]]) {
-    if (!found.test(head)) fail(rel, `head without ${part}`);
-  }
-  if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(rel, 'not exactly one h1');
+  checkFound(rel, html);
   for (const [tag] of html.matchAll(/<img\s[^>]*>/gi)) {
     checkUrl(file, attr(tag, 'src'), 'image');
-    if (!PAGES.includes(rel)) continue; // the guide is built by the Daftr repo
     if (!attr(tag, 'width') || !attr(tag, 'height')) fail(rel, `image without width/height: ${attr(tag, 'src')}`);
     if (!hasAttr(tag, 'alt')) fail(rel, `image without alt: ${attr(tag, 'src')}`);
   }
@@ -106,8 +181,26 @@ for (const page of PAGES) {
   if (HOMES.includes(page) && !html.includes('mailto:')) fail(page, 'no support email link');
 }
 
-if (!readFileSync(join(OUT, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt', 'no sitemap of this site');
-for (const [, url] of readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)/g)) if (!resolveTarget(OUT, url.slice(ORIGIN.length))) fail('sitemap.xml', `no page: ${url}`);
+const robots = readFileSync(join(OUT, 'robots.txt'), 'utf8');
+if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt', 'no sitemap of this site');
+if (/^Disallow:\s*\S/m.test(robots)) fail('robots.txt', 'blocks a part of the site');
+
+const listed = [...readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
+const canonicals = new Set([...pages.keys()].map(canonicalOf));
+for (const url of listed) if (!canonicals.has(url)) fail('sitemap.xml', `not the address of a page: ${url}`);
+for (const url of canonicals) if (!listed.includes(url)) fail('sitemap.xml', `missing: ${url}`);
+for (const rel of pages.keys()) if (!linked.has(rel)) fail(rel, 'no page links to it');
+
+const notFound = join(OUT, '404.html');
+if (!existsSync(notFound) || !/noindex/.test(readFileSync(notFound, 'utf8'))) fail('404.html', 'missing, or not marked noindex');
+
+// Guide addresses without .html would be served without their styles and pictures.
+const redirects = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')).redirects.map((r) => r.source);
+for (const folder of ['/guide', '/en/guide']) {
+  for (const source of [`${folder}/index.html`, `${folder}/:page([^/.]+)/`]) {
+    if (!redirects.includes(source)) fail('vercel.json', `no redirect for ${source}`);
+  }
+}
 
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i;
 for (const f of walk(join(ROOT, 'src')).filter((p) => /\.(css|tsx?)$/.test(p) && !p.endsWith('tokens.css'))) {

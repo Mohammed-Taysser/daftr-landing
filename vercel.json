@@ -46,20 +46,32 @@
       "source": "/apt/daftr_:version(\\d+\\.\\d+\\.\\d+)_amd64.deb",
       "destination": "https://github.com/Mohammed-Taysser/daftr-landing/releases/download/v$1/daftr_$1_amd64.deb",
       "permanent": false
+    },
+    {
+      "source": "/guide/index.html",
+      "destination": "/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide/index.html",
+      "destination": "/en/guide/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:page([^/.]+)/",
+      "destination": "/guide/:page.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide/:page([^/.]+)/",
+      "destination": "/en/guide/:page.html",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/apt/:file(InRelease|Release|Packages)/",
       "destination": "/apt/:file"
-    },
-    {
-      "source": "/guide/index.html",
-      "destination": "/guide/"
-    },
-    {
-      "source": "/en/guide/index.html",
-      "destination": "/en/guide/"
     },
     {
       "source": "/guide/:page.html",

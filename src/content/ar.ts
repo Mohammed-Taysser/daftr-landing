@@ -9,7 +9,7 @@ export const ar: Content = {
     'برنامج كاشير ومخزون للمكتبات ومحلات الكتب المدرسية والأدوات المكتبية في مصر. بيع بالباركود، وطلبات كتب، وتقفيل اليوم. على ويندوز ولينكس، مجانًا وبلا إنترنت.',
   home: '/',
   switchTo: { href: '/en/', label: 'English', lang: 'en' },
-  guideHref: '/guide/index.html',
+  guideHref: '/guide/',
   whatsNewHref: '/whats-new/',
   brand: 'دَفتر',
   nav: { menu: 'القائمة', day: 'يومك مع دفتر', safe: 'البيانات', download: 'التحميل', faq: 'أسئلة', guide: 'دليل المستخدم', whatsNew: 'ما الجديد' },

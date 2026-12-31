@@ -35,7 +35,7 @@ export function TopBar({ c, page }: Props) {
           <a href={c.whatsNewHref} aria-current={current}>{c.nav.whatsNew}</a>
           <Menu label={<>{c.nav.guide}<span className="count" aria-hidden="true">{guidePageCount}</span></>}>
             {c.guideMenu.topics.map(({ page: topic, label }) => (
-              <a key={topic} href={c.guideHref.replace('index', topic)}>{label}</a>
+              <a key={topic} href={`${c.guideHref}${topic}.html`}>{label}</a>
             ))}
             {wholeGuide}
           </Menu>

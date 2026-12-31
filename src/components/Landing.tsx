@@ -24,23 +24,40 @@ export function Landing({ c }: { c: Content }) {
   const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(fill(c.help.hello))}`;
   const d = c.download;
 
+  const home = new URL(c.home, site.url).href;
   // Only what the page says too. No ratings: there are none to give.
   const facts = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: c.brand,
-    alternateName: c.locale === 'ar' ? 'Daftr' : 'دفتر',
-    description: c.description,
-    url: new URL(c.home, site.url).href,
-    image: new URL('/icon-256.png', site.url).href,
-    screenshot: new URL(`/shots/${c.locale}/${c.safe.shot.file}.webp`, site.url).href,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Windows 10, Windows 11, Ubuntu 22.04, Ubuntu 24.04, Linux Mint 21, Linux Mint 22',
-    softwareVersion: release.version,
-    ...(release.date ? { datePublished: release.date } : {}),
-    downloadUrl: urls.download(release.files.windows.name),
-    inLanguage: ['ar', 'en'],
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' },
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: c.brand,
+        alternateName: c.locale === 'ar' ? 'Daftr' : 'دفتر',
+        url: home,
+        inLanguage: c.lang,
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: c.brand,
+        alternateName: c.locale === 'ar' ? 'Daftr' : 'دفتر',
+        description: c.description,
+        url: home,
+        image: new URL('/icon-256.png', site.url).href,
+        screenshot: new URL(`/shots/${c.locale}/${c.safe.shot.file}.webp`, site.url).href,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Windows 10, Windows 11, Ubuntu 22.04, Ubuntu 24.04, Linux Mint 21, Linux Mint 22',
+        softwareVersion: release.version,
+        ...(release.date ? { datePublished: release.date } : {}),
+        downloadUrl: urls.download(release.files.windows.name),
+        inLanguage: ['ar', 'en'],
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'EGP' },
+      },
+      {
+        '@type': 'FAQPage',
+        inLanguage: c.lang,
+        mainEntity: c.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+    ],
   };
 
   return (
@@ -272,7 +289,7 @@ export function Landing({ c }: { c: Content }) {
                   <p>{c.help.guideP}</p>
                   <ul>
                     {c.help.quick.map(({ page, label }) => (
-                      <li key={page}><a href={c.guideHref.replace('index', page)}>{label}</a></li>
+                      <li key={page}><a href={`${c.guideHref}${page}.html`}>{label}</a></li>
                     ))}
                   </ul>
                   <a className="btn-dl" href={c.guideHref}>{c.help.guideBtn}</a>
