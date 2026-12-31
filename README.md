@@ -43,7 +43,7 @@ Vercel builds it with its Next.js preset and default settings; `vercel.json` hol
 
 ## Working with AI agents
 
-`AGENTS.md` (read by any agent; `CLAUDE.md` only points to it) holds the rules: owner requests are proposals, human copy with no invented claims, Arabic first, logical CSS, tokens only, release data only in `src/release.ts`, one-line commits, never push without the owner's yes. Rules are in `.claude/rules/` (`copy-and-tone`, `rtl-and-languages`, `design`, `release-data`). Skills in `.claude/skills/`: `landing-change` (start here), `landing-verify`, `landing-release`, `landing-commit`. The read-only `copy-reviewer` agent in `.claude/agents/` checks Arabic and English copy and its claims. `.claude/settings.json` runs subagents on Sonnet, turns attribution off, denies force pushes, `--no-verify` and reading `.env`, and asks before any push or release.
+`AGENTS.md` (read by any agent) holds the rules: owner requests are proposals, human copy with no invented claims, Arabic first, logical CSS, tokens only, release data only in `src/release.ts`, one-line commits, never push without the owner's yes. Rules are in `.claude/rules/` (`copy-and-tone`, `rtl-and-languages`, `design`, `release-data`). Skills in `.claude/skills/`: `landing-change` (start here), `landing-verify`, `landing-release`, `landing-commit`. The read-only `copy-reviewer` agent in `.claude/agents/` checks Arabic and English copy and its claims. `.claude/settings.json` runs subagents on Sonnet, turns attribution off, denies force pushes, `--no-verify` and reading `.env`, and asks before any push or release.
 
 ## Licences
 
