@@ -39,7 +39,7 @@ Everything that changes per release is in `src/release.ts` (version, date, per f
 2. `pnpm fill-release --sums <folder>/SHA256SUMS --dir <folder> --version <v> --date <YYYY-MM-DD>`
 3. Refresh `src/data/whats-new.json` (above); with the apt repository, replace `public/apt/` (below). Then `pnpm build && pnpm check --release`
 4. Create the GitHub Release first: `gh release create v<v> <files> --repo Mohammed-Taysser/daftr-landing --notes-file <notes>`
-5. Commit and push `main`; Vercel deploys.
+5. Commit on `dev` and push it; with the owner's yes, merge it into `main` and push that. Vercel deploys `main`.
 
 The download links point to `https://github.com/Mohammed-Taysser/daftr-landing/releases/download/v<version>/<file>`. While `src/release.ts` holds placeholders the page shows a dash for sizes and "Shown with the release" for checksums.
 
@@ -53,7 +53,7 @@ Vercel builds it with its Next.js preset and default settings; `vercel.json` hol
 
 ## Working with AI agents
 
-`AGENTS.md` (read by any agent) holds the rules: owner requests are proposals, human copy with no invented claims, Arabic first, logical CSS, tokens only, release data only in `src/release.ts`, one-line commits, never push without the owner's yes. Rules are in `.claude/rules/` (`copy-and-tone`, `rtl-and-languages`, `design`, `release-data`). Skills in `.claude/skills/`: `landing-change` (start here), `landing-verify`, `landing-release`, `landing-commit`. The read-only `copy-reviewer` agent in `.claude/agents/` checks Arabic and English copy and its claims. `.claude/settings.json` runs subagents on Sonnet, turns attribution off, denies force pushes, `--no-verify` and reading `.env`, and asks before any push or release.
+`AGENTS.md` (read by any agent) holds the rules: owner requests are proposals, human copy with no invented claims, Arabic first, logical CSS, tokens only, release data only in `src/release.ts`, one-line commits, work goes to `dev`, and `main` (the live site) changes only with the owner's yes. Rules are in `.claude/rules/` (`copy-and-tone`, `rtl-and-languages`, `design`, `release-data`). Skills in `.claude/skills/`: `landing-change` (start here), `landing-verify`, `landing-release`, `landing-commit`. The read-only `copy-reviewer` agent in `.claude/agents/` checks Arabic and English copy and its claims. `.claude/settings.json` runs subagents on Sonnet, turns attribution off, denies force pushes, `--no-verify` and reading `.env`, and asks before any push or release.
 
 ## Licences
 

@@ -57,7 +57,8 @@ Run the `landing-verify` skill: `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pn
 
 - Commit only when the owner asks, after verification, with the `landing-commit` skill: category commits, one line each, the owner approves the grouping first.
 - Conventional Commits: `type(scope): summary`. No body, no `Co-Authored-By`, no AI attribution.
-- **Never push, force-push, create a release or rewrite history without the owner's explicit yes.** Never bypass hooks (`--no-verify`). Never commit `.env` or secrets.
+- **Work on `dev` and push finished, checked work there without asking** (owner, 2026-12-31); Vercel builds a preview of it. The live site is `main`: merge `dev` into it only with the owner's explicit yes.
+- **Never force-push, create a release or rewrite history without the owner's explicit yes.** Never bypass hooks (`--no-verify`). Never commit `.env` or secrets.
 
 ## 9. Dependencies
 

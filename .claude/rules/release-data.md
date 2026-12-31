@@ -6,4 +6,4 @@
 - Fill the file with `pnpm fill-release --sums <SHA256SUMS> --dir <folder> --version x.y.z`. Never type a hash by hand, never edit one "to fix" a mismatch.
 - `public/apt/`, when it exists, is the apt index the Daftr repo signs: exactly six files, never a `.deb`, never edited by hand. It is replaced with every release, and `pnpm check` fails when it does not match `src/release.ts`.
 - A `null` is a placeholder. `pnpm check --release` must pass before any deploy of a release.
-- Pushing, `gh release create` and deploys need the owner's explicit yes.
+- Merging `dev` into `main` (the live site), `gh release create` and deploys need the owner's explicit yes. Pushing `dev` does not.

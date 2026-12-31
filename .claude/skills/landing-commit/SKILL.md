@@ -11,4 +11,4 @@ allowed-tools: Bash(git add *) Bash(git commit *)
 3. Group by reason to change, for example `feat(site)`, `feat(copy)`, `style`, `build(deps)`, `chore(release)`, `docs`, `chore(ai)`.
 4. Propose the grouping (files and one-line messages) and **wait for the owner's approval**.
 5. Commit each group: `git add <files>` then `git commit -m "type(scope): summary"`. One line, no body, no `Co-Authored-By`, no AI attribution, never `--no-verify`.
-6. Show `git log --oneline`. **Do not push**; pushing needs its own yes.
+6. Show `git log --oneline`. Then push `dev`. **Never push `main`** without the owner's yes: it is the live site.

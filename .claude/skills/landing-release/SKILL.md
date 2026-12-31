@@ -15,6 +15,6 @@ Rules: `.claude/rules/release-data.md`. Pushing and `gh release create` always n
    1. Commit (`landing-commit`): `chore(release): <v>`.
    2. Create the GitHub Release first, so the download links work before the page changes:
       `gh release create v<v> <folder>/Daftr-Setup-<v>.exe <folder>/daftr_<v>_amd64.deb <folder>/SHA256SUMS --repo Mohammed-Taysser/daftr-landing --title "Daftr <v>" --notes-file <folder>/<release-notes>.md`
-   3. `git push origin main` (Vercel deploys on the push).
+   3. Merge `dev` into `main` and push `main` (Vercel deploys on the push).
    4. Open the live page in both languages, click each download link, and compare one downloaded file's SHA-256 with the page.
    5. With `public/apt/`: do the runbook's "After the site has deployed". It downloads the index and the `.deb` through `/apt/` and checks them; the first time, and after any change to the routing in `vercel.json`, it also installs on clean Ubuntu and Linux Mint.

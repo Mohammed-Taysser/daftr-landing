@@ -11,4 +11,4 @@ description: The orchestrator for any change to the Daftr landing site (copy, la
 4. **Visual change?** A new look, section or palette needs a design review sheet in the Daftr repo (`docs/design-reviews/10.8-landing/` is the model) and the owner's pick before any code. Text-only fixes and restoring the chosen look are exempt. Stop and say so.
 5. **Implement** in both languages in the same change: `src/content/ar.ts` and `en.ts`, then the component or CSS. Tokens only for colours (`src/styles/tokens.css`); officehut first; logical CSS only. Release facts only in `src/release.ts`. For copy, run the `copy-reviewer` agent on the diff.
 6. **Verify** with the `landing-verify` skill. Fix what it finds.
-7. **Propose** the commits with `landing-commit` and wait. Never push.
+7. **Propose** the commits with `landing-commit` and wait. Push only `dev`.
