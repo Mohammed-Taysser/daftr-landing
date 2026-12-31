@@ -18,7 +18,7 @@ Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScrip
 |---|---|
 | `pnpm dev` / `pnpm build` | Dev server / static export into `out/` |
 | `pnpm lint` / `pnpm typecheck` | ESLint with `eslint-config-next` / `tsc --noEmit` |
-| `pnpm check` | `scripts/check-site.mjs` on `out/`: lang and dir, broken links and assets, image size and alt, banned words, raw colours. `--release` also fails on release placeholders |
+| `pnpm check` | `scripts/check-site.mjs` on `out/`: lang and dir, title, description, canonical, the other language and the share picture on every page, the sitemap, broken links and assets, image size and alt, banned words, raw colours. `--release` also fails on release placeholders |
 | `pnpm brand-guide` | Put the site's bar, chapters and page turner (`public/guide-bar.css`, `guide-bar.js`) on the guide's pages, after they are copied in |
 | `pnpm fill-release` | Fill `src/release.ts` from a release's `SHA256SUMS` |
 
@@ -43,7 +43,7 @@ Full rules in `.claude/rules/design.md` and `.claude/rules/rtl-and-languages.md`
 
 ## 5. Privacy and hosting
 
-No cookies, no consent banner, no external CDNs, fonts or scripts. The one exception to "no analytics" is Vercel Web Analytics (owner, 2026-12-25): cookieless, served and sent through the site's own origin (`/_vercel/insights`), so the CSP stays on `default-src 'self'`; the footer says so in both languages. Everything is self-hosted. `vercel.json` carries the security headers; keep the CSP on `default-src 'self'`.
+No cookies, no consent banner, no external CDNs, fonts or scripts. The one exception to "no analytics" is Vercel Web Analytics (owner, 2026-12-25): cookieless, served and sent through the site's own origin (`/_vercel/insights`), so the CSP stays on `default-src 'self'`. The page does not mention it (owner, 2026-12-31). Everything is self-hosted. `vercel.json` carries the security headers; keep the CSP on `default-src 'self'`.
 
 ## 6. Release data
 

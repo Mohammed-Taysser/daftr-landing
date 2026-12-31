@@ -21,6 +21,10 @@ TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript suppor
 
 `public/guide`, `public/en/guide` and `public/assets` come from the Daftr repo's `pnpm guide:web` (task 10.7c). The builder writes `guide/` (Arabic), `en/guide/` (English) and `assets/`; they are copied to the matching places in `public/`. Rebuild them in the Daftr repo and copy them again when the guide changes, then run `pnpm brand-guide`: it puts the site's bar, the chapters and the way to the next page on every page, and `pnpm check` fails on a page without them. The chapters are `CHAPTERS` in `scripts/brand-guide.mjs`: a new guide page has to be given one, or the script stops and names it. Which pages were read is kept in the reader's own browser.
 
+## Search engines and shared links
+
+`src/site.ts` holds the site's address. `src/app/layout-shared.ts` writes each page's title, description, canonical, twin language and share picture from it; `src/app/sitemap.ts` lists every page; `pnpm brand-guide` does the same for the guide's pages. **When the domain changes:** change `src/site.ts` and `public/robots.txt`, run `pnpm brand-guide`, build, and `pnpm check` fails on anything left behind. `public/share-ar.png` and `share-en.png` (1200×630) are pictures: make them again when the headline or the screen changes.
+
 ## What's new
 
 `src/data/whats-new.json` comes from the Daftr repo: `node scripts/build-whats-new.mjs` gathers the released versions' notes into `out/whats-new/whats-new.json` (unreleased notes are never exported). Copy it over `src/data/whats-new.json`; `next build` renders both pages from it. Like the guide, do not edit it by hand: rebuild and copy it again with each release.
