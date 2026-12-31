@@ -5,7 +5,14 @@ import { site } from '../site';
 import type { Content } from '../content/types';
 import { CopyButton } from './CopyButton';
 import { Footer, TopBar } from './Chrome';
+import { DaySlider } from './DaySlider';
 import { Marker } from './oh';
+import { Seen } from './Seen';
+import { Art, Keycaps, PriceTag } from './StationeryArt';
+
+const SAFE_ART = ['pc', 'copies', 'key', 'lock'] as const;
+const REQ_ART = ['system', 'cpu', 'memory', 'disk', 'screen', 'scanner'] as const;
+const KEYS = { ar: ['د', 'ف', 'ت', 'ر'], en: ['D', 'a', 'f', 't', 'r'] };
 
 const fill = (s: string) => s.replaceAll('{v}', release.version);
 // Latin digits in both languages, like the version beside it.
@@ -35,22 +42,6 @@ function Verify({ c, files }: { c: Content; files: ReleaseFile[] }) {
         </div>
       ))}
     </details>
-  );
-}
-
-function Shot({ c, shot, crop }: { c: Content; shot: { file: string; alt: string; w: number; h: number }; crop?: boolean }) {
-  const src = `/shots/${c.locale}/${shot.file}.webp`;
-  if (crop) {
-    return (
-      <div className="crop">
-        <Image src={src} alt={shot.alt} width={shot.w} height={shot.h} unoptimized />
-      </div>
-    );
-  }
-  return (
-    <div className="shot" style={{ maxInlineSize: shot.w }}>
-      <Image src={src} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" unoptimized />
-    </div>
   );
 }
 
@@ -114,46 +105,29 @@ export function Landing({ c }: { c: Content }) {
       </header>
 
       <main>
-        <div className="band navy" id="day">
+        <div className="band light" id="day">
           <div className="wrap">
             <span className="eyebrow">{c.day.eyebrow}</span>
             <h2>{c.day.h2}</h2>
             <p className="lead">{c.day.lead}</p>
-            <ol className="timeline">
-              {c.day.slips.map((s) => (
-                <li key={s.id} id={s.id}>
-                  <article className="slip">
-                    <i className="zz" />
-                    <span className="no" aria-hidden="true">{s.no}</span>
-                    <span className="note">{s.note}</span>
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                    <div className="shots">
-                      {s.shots.map((shot) => (
-                        <figure key={shot.file} style={{ margin: 0 }}>
-                          <Shot c={c} shot={shot} crop={shot.crop} />
-                          <figcaption>{shot.caption}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ol>
+            <DaySlider day={c.day} locale={c.locale} dir={c.dir} />
           </div>
         </div>
 
-        <div className="band light" id="safe">
-          <div className="wrap b-two">
+        <div className="band white" id="safe">
+          <Seen className="wrap b-two">
             <div>
               <span className="eyebrow">{c.safe.eyebrow}</span>
               <h2>{c.safe.h2}</h2>
               <p className="lead">{c.safe.lead}</p>
               <ul className="safe-list">
-                {c.safe.items.map((i) => (
+                {c.safe.items.map((i, n) => (
                   <li key={i.h}>
-                    <h3>{i.h}</h3>
-                    <p>{i.p}</p>
+                    <Art name={SAFE_ART[n % SAFE_ART.length]!} />
+                    <div>
+                      <h3>{i.h}</h3>
+                      <p>{i.p}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -169,24 +143,30 @@ export function Landing({ c }: { c: Content }) {
               />
               <figcaption className="mini" style={{ padding: '10px 14px' }}>{c.safe.shot.caption}</figcaption>
             </figure>
-          </div>
+          </Seen>
         </div>
 
-        <div className="band white" id="os">
-          <div className="wrap">
-            <span className="eyebrow">{c.os.eyebrow}</span>
-            <h2>{c.os.h2}</h2>
-            <p className="lead" style={{ marginBlockEnd: 22 }}>{c.os.lead}</p>
+        <div className="band light" id="os">
+          <Seen className="wrap">
+            <div className="head-row">
+              <div>
+                <span className="eyebrow">{c.os.eyebrow}</span>
+                <h2>{c.os.h2}</h2>
+                <p className="lead" style={{ marginBlockEnd: 22 }}>{c.os.lead}</p>
+              </div>
+              <Keycaps letters={KEYS[c.locale]} />
+            </div>
             <div className="chips">
               {c.os.chips.map((chip) => (
                 <span key={chip.text} className="chip" lang={chip.lang}>{chip.text}</span>
               ))}
             </div>
-          </div>
+          </Seen>
         </div>
 
         <div className="band warm" id="free">
-          <div className="wrap">
+          <Seen className="wrap">
+            <PriceTag price={c.receipt.totalValue.split(' ')[0]!} word={c.receipt.stamp} />
             <span className="eyebrow">{c.free.eyebrow}</span>
             <div className="free-big">
               <Marker className="highlight">{c.free.mark}</Marker>
@@ -194,7 +174,7 @@ export function Landing({ c }: { c: Content }) {
             </div>
             <p className="lead">{c.free.lead}</p>
             <p className="lead" style={{ marginBlockStart: 14, fontWeight: 700, color: 'var(--cover)' }}>{c.free.strong}</p>
-          </div>
+          </Seen>
         </div>
 
         <div className="band light">
@@ -253,7 +233,7 @@ export function Landing({ c }: { c: Content }) {
                   </ol>
                   <p className="mini">{c.smart.mini}</p>
                 </div>
-                <div style={{ paddingBlockEnd: 30 }}>
+                <Seen className="win-side">
                   <div className="win" role="img" aria-label={c.smart.winTitle} lang={c.locale === 'ar' ? 'ar' : 'en'}>
                     <p className="win-title">{c.smart.winTitle}</p>
                     <p>{c.smart.winBody}</p>
@@ -264,21 +244,21 @@ export function Landing({ c }: { c: Content }) {
                     </div>
                     <span className="ill">{c.smart.ill}</span>
                   </div>
-                </div>
+                </Seen>
               </div>
             </section>
           </div>
         </div>
 
         <div className="band white">
-          <div className="wrap b-two">
+          <Seen className="wrap b-two">
             <div>
               <section id="req" className="req" aria-labelledby="h-rq">
                 <span className="eyebrow">{c.req.eyebrow}</span>
                 <h2 id="h-rq">{c.req.h2}</h2>
                 <dl style={{ marginBlockStart: 18 }}>
-                  {c.req.rows.map(([k, v]) => (
-                    <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                  {c.req.rows.map(([k, v], n) => (
+                    <div className="row" key={k}><dt><Art name={REQ_ART[n % REQ_ART.length]!} />{k}</dt><dd>{v}</dd></div>
                   ))}
                 </dl>
                 <p className="no">{c.req.no}</p>
@@ -287,7 +267,7 @@ export function Landing({ c }: { c: Content }) {
             <div>
               <section id="faq" className="faq" aria-labelledby="h-fq">
                 <span className="eyebrow">{c.faq.eyebrow}</span>
-                <h2 id="h-fq" style={{ marginBlockEnd: 14 }}>{c.faq.h2}</h2>
+                <h2 id="h-fq" style={{ marginBlockEnd: 14 }}><Art name="question" />{c.faq.h2}</h2>
                 {c.faq.items.map(([q, a], i) => (
                   <details key={q} open={i === 0}>
                     <summary>{q}</summary>
@@ -296,16 +276,17 @@ export function Landing({ c }: { c: Content }) {
                 ))}
               </section>
             </div>
-          </div>
+          </Seen>
         </div>
 
         <div className="band light">
-          <div className="wrap">
+          <Seen className="wrap">
             <section id="help" aria-labelledby="h-hp">
               <span className="eyebrow">{c.help.eyebrow}</span>
               <h2 id="h-hp" style={{ marginBlockEnd: 22 }}>{c.help.h2}</h2>
               <div className="help-cards">
                 <div>
+                  <Art name="book" />
                   <h3>{c.help.guideH}</h3>
                   <p>{c.help.guideP}</p>
                   <p style={{ marginBlockStart: 10 }}>
@@ -313,6 +294,7 @@ export function Landing({ c }: { c: Content }) {
                   </p>
                 </div>
                 <div>
+                  <Art name="mail" />
                   <h3>{c.help.mailH}</h3>
                   <p>{c.help.mailP}</p>
                   <p style={{ marginBlockStart: 10 }}>
@@ -323,7 +305,7 @@ export function Landing({ c }: { c: Content }) {
                 </div>
               </div>
             </section>
-          </div>
+          </Seen>
         </div>
       </main>
 

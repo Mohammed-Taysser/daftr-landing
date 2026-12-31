@@ -1,10 +1,25 @@
+import type { ArtName } from '../art';
+
+export type Shot = {
+  file: string;
+  alt: string;
+  caption: string;
+  w: number;
+  h: number;
+  /** The part of the picture that is shown, in its own pixels. */
+  view: { x: number; y: number; w: number; h: number };
+};
+
 export type Slip = {
+  icon: ArtName;
+  /** The stop's name on the ruler. */
+  short: string;
   id: string;
   no: string;
   note: string;
   title: string;
   body: string;
-  shots: { file: string; alt: string; caption: string; crop?: boolean; w: number; h: number }[];
+  shot: Shot;
 };
 
 export type Content = {
@@ -42,7 +57,7 @@ export type Content = {
     totalValue: string;
     foot: string;
   };
-  day: { eyebrow: string; h2: string; lead: string; slips: Slip[] };
+  day: { eyebrow: string; h2: string; lead: string; slips: Slip[]; before: string; next: string; pause: string; play: string };
   safe: {
     eyebrow: string;
     h2: string;

@@ -59,44 +59,80 @@ export const en: Content = {
     lead: 'From the first customer to the last drawer count. Every picture is the app itself.',
     slips: [
       {
+        icon: 'till', short: 'Till',
         id: 's-till', no: '1', note: 'queue out the door', title: 'At the till',
         body: 'Scan a barcode and the item lands on the bill, even if the cursor is in another box. If a barcode is torn, type part of the name or the code. Type what the customer hands you and the change shows big, right there.',
-        shots: [{ file: 'pos-cash', crop: true, w: 700, h: 765, alt: 'Daftr cash payment screen with the change shown large', caption: 'Cash payment: the change is large.' }],
+        shot: {
+          file: 'pos-cash', w: 700, h: 765, view: { x: 0, y: 84, w: 700, h: 449 },
+          alt: 'Daftr cash payment screen with the change shown large',
+          caption: 'Cash payment: the change is large.',
+        },
       },
       {
+        icon: 'receipt', short: 'Receipt',
         id: 's-receipt', no: '2', note: 'and a label for the shelf', title: 'Receipts and price labels',
         body: "Every sale gets an invoice number and a receipt. If the printer isn't ready the sale is still saved: save the invoice as a PDF and print it in a minute. Print barcode labels on a label printer or on sticky A4 sheets, and start from any label number so you don't waste a sheet.",
-        shots: [
-          { file: 'pos-saved', w: 700, h: 405, alt: 'Daftr message that the sale was saved', caption: 'Sale saved.' },
-          { file: 'labels-print', w: 700, h: 765, alt: 'Daftr barcode label printing screen', caption: 'Then the label printing screen.' },
-        ],
+        shot: {
+          file: 'labels-print', w: 700, h: 765, view: { x: 0, y: 170, w: 700, h: 449 },
+          alt: 'Daftr barcode label printing screen',
+          caption: 'The label printing screen.',
+        },
       },
       {
+        icon: 'stock', short: 'Stock',
         id: 's-stock', no: '3', note: '"Do you have this notebook?"', title: 'Stock',
         body: 'Answer the customer from the screen instead of walking the shelves. One list shows everything that is running low or gone, and from it you start a purchase draft for the items you select.',
-        shots: [{ file: 'low-stock', w: 1365, h: 765, alt: 'Daftr low-stock list', caption: 'The low-stock list, with the button for a purchase draft.' }],
+        shot: {
+          file: 'low-stock', w: 1365, h: 765, view: { x: 0, y: 158, w: 780, h: 500 },
+          alt: 'Daftr low-stock list',
+          caption: 'The low-stock list, with the button for a purchase draft.',
+        },
       },
       {
+        icon: 'buy', short: 'Purchases',
         id: 's-buy', no: '4', note: 'from the supplier', title: 'Goods arrive',
         body: "Record the supplier's invoice as a draft you can change freely. Stock goes up only when you press Receive, and then the item's average cost updates.",
-        shots: [{ file: 'purchase-draft', w: 1365, h: 765, alt: 'Daftr purchase draft', caption: 'A purchase draft, before it is received.' }],
+        shot: {
+          file: 'purchase-draft', w: 1365, h: 765, view: { x: 0, y: 225, w: 780, h: 500 },
+          alt: 'Daftr purchase draft',
+          caption: 'A purchase draft, before it is received.',
+        },
       },
       {
+        icon: 'book', short: 'Book requests',
         id: 's-req', no: '5', note: 'before term starts', title: "The book you don't have",
         body: "A customer asks for a book you can't find? Record the request with the date you expect it, take a cash deposit if you like, and Daftr reminds you that day so you can call.",
-        shots: [{ file: 'requests-new', w: 1365, h: 765, alt: 'Daftr new book request window', caption: 'The new book request window.' }],
+        shot: {
+          file: 'requests-new', w: 1365, h: 765, view: { x: 292, y: 88, w: 782, h: 501 },
+          alt: 'Daftr new book request window',
+          caption: 'The new book request window.',
+        },
       },
       {
+        icon: 'drawer', short: 'Closing',
         id: 's-close', no: '6', note: 'count the drawer', title: 'End of the day',
         body: 'Count the cash in the drawer and Daftr compares it with what it expects, so you know the difference before you leave. It prints the closing report. At night the manager closes the business day, once every till has closed its shift.',
-        shots: [{ file: 'day-close', w: 1365, h: 765, alt: 'Daftr close business day screen', caption: 'Closing the business day.' }],
+        shot: {
+          file: 'day-close', w: 1365, h: 765, view: { x: 0, y: 165, w: 675, h: 433 },
+          alt: 'Daftr close business day screen',
+          caption: 'Closing the business day.',
+        },
       },
       {
+        icon: 'numbers', short: 'Numbers',
         id: 's-rep', no: '7', note: 'end of the month', title: 'The numbers',
         body: 'How much did I sell today, and this month? By day, by cashier or by category. And what sells best, and what just sits on the shelf.',
-        shots: [{ file: 'sales-report-by-day', w: 1365, h: 765, alt: 'Daftr sales report by day', caption: 'The sales report by day.' }],
+        shot: {
+          file: 'sales-report-by-day', w: 1365, h: 765, view: { x: 0, y: 158, w: 780, h: 500 },
+          alt: 'Daftr sales report by day',
+          caption: 'The sales report by day.',
+        },
       },
     ],
+    before: 'Back',
+    next: 'Next',
+    pause: 'Pause the slides',
+    play: 'Play the slides',
   },
   safe: {
     eyebrow: 'No internet',

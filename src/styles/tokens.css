@@ -30,6 +30,16 @@
   --shadow-ink: rgb(12 27 51 / 22%);
   --shadow-deep: rgb(0 0 0 / 55%);
   --stamp-bg: rgb(255 253 246 / 70%);
+  /* The drawings (src/art.ts). */
+  --art-navy: #1b3f78;
+  --art-blue: #4a7fd1;
+  --art-sky: #c3dafb;
+  --art-paper: #fff;
+  --art-gold: #f2b51c;
+  --art-gold-deep: #c98a10;
+  --art-gold-soft: #ffe3a3;
+  --art-green: #2f9e62;
+  --art-mint: #a9e2c2;
   --marker-gold: rgb(242 181 28 / 55%);
 
   --font: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', sans-serif;
