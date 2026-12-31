@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/(fonts|shots|assets|_next/static)/(.*)",
+      "source": "/(fonts|assets|_next/static)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
