@@ -19,10 +19,10 @@ Next.js (App Router, `output: 'export'`, static files only), React 19, TypeScrip
 | `pnpm dev` / `pnpm build` | Dev server / static export into `out/` |
 | `pnpm lint` / `pnpm typecheck` | ESLint with `eslint-config-next` / `tsc --noEmit` |
 | `pnpm check` | `scripts/check-site.mjs` on `out/`: lang and dir, broken links and assets, image size and alt, banned words, raw colours. `--release` also fails on release placeholders |
-| `pnpm brand-guide` | Put the site's bar (`public/guide-bar.css`) on the guide's pages, after they are copied in |
+| `pnpm brand-guide` | Put the site's bar, chapters and page turner (`public/guide-bar.css`, `guide-bar.js`) on the guide's pages, after they are copied in |
 | `pnpm fill-release` | Fill `src/release.ts` from a release's `SHA256SUMS` |
 
-Layout: `src/app/(ar)/` is `/` (`lang="ar" dir="rtl"`), `src/app/(en)/en/` is `/en/`, each with its own root layout. Copy lives in `src/content/ar.ts` and `en.ts`; one component, `src/components/Landing.tsx`, renders both. `public/guide`, `public/en/guide` and `public/assets` are the user guide built by the Daftr repo (`pnpm guide:web`); do not edit them by hand. `pnpm brand-guide` puts the site's bar on them after each copy. The same goes for `src/data/whats-new.json`, built by the Daftr repo's `scripts/build-whats-new.mjs`.
+Layout: `src/app/(ar)/` is `/` (`lang="ar" dir="rtl"`), `src/app/(en)/en/` is `/en/`, each with its own root layout. Copy lives in `src/content/ar.ts` and `en.ts`; one component, `src/components/Landing.tsx`, renders both. `public/guide`, `public/en/guide` and `public/assets` are the user guide built by the Daftr repo (`pnpm guide:web`); do not edit them by hand. `pnpm brand-guide` puts the site's bar and chapters on them after each copy. The drawings are Daftr's own, in `src/art.ts` ([drawings](.claude/rules/drawings.md)). The same goes for `src/data/whats-new.json`, built by the Daftr repo's `scripts/build-whats-new.mjs`.
 
 ## 3. Copy: human, true, Arabic first
 
