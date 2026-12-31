@@ -33,17 +33,21 @@ TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript suppor
 
 Everything that changes per release is in `src/release.ts` (version, date, per file the name, size and SHA-256). Do not repeat these anywhere else.
 
-1. Build the installers in the Daftr repo. Collect `Daftr-Setup-<v>.exe`, `daftr_<v>_amd64.deb`, `Daftr-<v>.AppImage`, `SHA256SUMS` and the release notes in one folder.
+1. Build the installers in the Daftr repo. Collect `Daftr-Setup-<v>.exe`, `daftr_<v>_amd64.deb`, `SHA256SUMS` and the release notes in one folder. 1.0.0 also had an AppImage; later releases do not, and the page shows only what `src/release.ts` lists.
 2. `pnpm fill-release --sums <folder>/SHA256SUMS --dir <folder> --version <v> --date <YYYY-MM-DD>`
-3. Refresh `src/data/whats-new.json` (above), then `pnpm build && pnpm check --release`
+3. Refresh `src/data/whats-new.json` (above); with the apt repository, replace `public/apt/` (below). Then `pnpm build && pnpm check --release`
 4. Create the GitHub Release first: `gh release create v<v> <files> --repo Mohammed-Taysser/daftr-landing --notes-file <notes>`
 5. Commit and push `main`; Vercel deploys.
 
 The download links point to `https://github.com/Mohammed-Taysser/daftr-landing/releases/download/v<version>/<file>`. While `src/release.ts` holds placeholders the page shows a dash for sizes and "Shown with the release" for checksums.
 
+## The apt repository
+
+Not published yet: it needs the real signing key. The Daftr repo signs the index (`docs/runbooks/linux-apt-publishing.md`), and this site serves it from `public/apt/`: `InRelease`, `Packages`, `Release`, `Release.gpg`, `daftr-archive-keyring.gpg` and `daftr.sources`, exactly these, replaced together at each release, never the `.deb`. `vercel.json` sends `/apt/daftr_<version>_amd64.deb` to the GitHub Release, answers `/apt/InRelease`, `/apt/Release` and `/apt/Packages` although `trailingSlash` adds a slash to them, and keeps all of `/apt/` from being cached. `pnpm check` compares the index with `src/release.ts`, and fails a page that speaks of the repository while there is no `public/apt/`. After the deploy, check the live files as the runbook says.
+
 ## Vercel
 
-Vercel builds it with its Next.js preset and default settings; `vercel.json` holds only the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no cookie and no third-party request; Vercel Web Analytics counts visits anonymously through the site's own origin (owner, 2026-12-25).
+Vercel builds it with its Next.js preset and default settings; `vercel.json` holds the routing (the guide's pages and `/apt/`), the cache times and the security headers: a CSP with `default-src 'self'` (plus inline scripts and styles, which Next's static export needs and cannot nonce), `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no cookie and no third-party request; Vercel Web Analytics counts visits anonymously through the site's own origin (owner, 2026-12-25).
 
 ## Working with AI agents
 
