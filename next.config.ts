@@ -5,7 +5,8 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
-  experimental: { globalNotFound: true },
+  agentRules: false,
+  experimental: { globalNotFound: true, agentUpgrade: false },
 };
 
 export default config;
