@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { urls } from '../release';
 import type { Content } from '../content/types';
+import { guidePageCount } from '../guide';
+import { Menu } from './Menu';
 
 type Props = { c: Content; page?: 'whats-new' };
 
@@ -14,6 +16,9 @@ export function TopBar({ c, page }: Props) {
       <span style={{ fontSize: 30 }}>{c.brand}</span>
     </>
   );
+  const wholeGuide = (
+    <a className="menu-all" href={c.guideHref}>{c.guideMenu.all.replace('{n}', String(guidePageCount))}</a>
+  );
   const brandStyle = { display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' } as const;
 
   return (
@@ -24,15 +29,28 @@ export function TopBar({ c, page }: Props) {
         <span className="brandword" style={brandStyle}>{brand}</span>
       )}
       <div className="right">
-        <nav aria-label={c.brand}>
+        <nav className="wide" aria-label={c.brand}>
           <a href={`${home}#day`}>{c.nav.day}</a>
-          <a href={`${home}#safe`}>{c.nav.safe}</a>
-          <a href={`${home}#download`}>{c.nav.download}</a>
           <a href={`${home}#faq`}>{c.nav.faq}</a>
-          <a href={c.guideHref}>{c.nav.guide}</a>
           <a href={c.whatsNewHref} aria-current={current}>{c.nav.whatsNew}</a>
+          <Menu label={<>{c.nav.guide}<span className="count" aria-hidden="true">{guidePageCount}</span></>}>
+            {c.guideMenu.topics.map(({ page: topic, label }) => (
+              <a key={topic} href={c.guideHref.replace('index', topic)}>{label}</a>
+            ))}
+            {wholeGuide}
+          </Menu>
+          <a className="nav-dl" href={`${home}#download`}>{c.nav.download}</a>
         </nav>
-        <a className="m-link" href={c.whatsNewHref} aria-current={current}>{c.nav.whatsNew}</a>
+        <nav className="narrow" aria-label={c.nav.menu}>
+          <Menu label={c.nav.menu}>
+            <a href={`${home}#download`}>{c.nav.download}</a>
+            <a href={`${home}#day`}>{c.nav.day}</a>
+            <a href={`${home}#safe`}>{c.nav.safe}</a>
+            <a href={`${home}#faq`}>{c.nav.faq}</a>
+            <a href={c.whatsNewHref} aria-current={current}>{c.nav.whatsNew}</a>
+            {wholeGuide}
+          </Menu>
+        </nav>
         <a className="lang-switch" href={switchHref} hrefLang={c.switchTo.lang} lang={c.switchTo.lang}>
           {c.switchTo.label}
         </a>

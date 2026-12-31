@@ -8,25 +8,33 @@ import { Footer, TopBar } from './Chrome';
 import { Marker } from './oh';
 
 const fill = (s: string) => s.replaceAll('{v}', release.version);
+// Latin digits in both languages, like the version beside it.
 const mb = (bytes: number | null, locale: 'ar' | 'en') =>
-  bytes === null
-    ? '—'
-    : `≈ ${new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en').format(Math.round(bytes / 1_048_576))} ${locale === 'ar' ? 'ميجابايت' : 'MB'}`;
+  bytes === null ? '—' : `${Math.round(bytes / 1_048_576)} ${locale === 'ar' ? 'ميجابايت' : 'MB'}`;
 
 function Ltr({ children }: { children: ReactNode }) {
   return <bdi dir="ltr">{children}</bdi>;
 }
 
-function Sha({ c, file, label }: { c: Content; file: ReleaseFile; label: ReactNode }) {
-  const { sha256 } = file;
+/** Keeps `.exe` and `.deb` in one piece inside Arabic, the dot included. */
+function Extensions({ children }: { children: string }) {
+  return children.split(/(\.exe|\.deb)/).map((part, i) => (i % 2 ? <Ltr key={i}>{part}</Ltr> : part));
+}
+
+function Verify({ c, files }: { c: Content; files: ReleaseFile[] }) {
   return (
-    <>
-      <span className="mini" style={{ display: 'block' }}>{label}</span>
-      <div className="sha">
-        <code>{sha256 ?? c.download.pending}</code>
-        {sha256 ? <CopyButton text={sha256} label={c.download.copy} done={c.download.copied} /> : null}
-      </div>
-    </>
+    <details className="verify">
+      <summary>{c.download.verify}</summary>
+      {files.map(({ name, sha256 }) => (
+        <div key={name}>
+          <span className="mini"><Ltr>{name}</Ltr></span>
+          <div className="sha">
+            <code>{sha256 ?? c.download.pending}</code>
+            {sha256 ? <CopyButton text={sha256} label={c.download.copy} done={c.download.copied} /> : null}
+          </div>
+        </div>
+      ))}
+    </details>
   );
 }
 
@@ -68,7 +76,6 @@ export function Landing({ c }: { c: Content }) {
               <a className="btn-dl" href="#download">
                 <span>
                   {c.hero.cta}
-                  <br />
                   <small>{fill(c.hero.ctaSmall)}</small>
                 </span>
               </a>
@@ -199,35 +206,29 @@ export function Landing({ c }: { c: Content }) {
               <div className="dl-grid" style={{ marginBlockStart: 28 }}>
                 <article className="dl-card">
                   <h3>{d.windows.h}</h3>
-                  <p className="sub">{d.windows.sub}</p>
-                  <dl className="card-kv" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(110px,1fr))' }}>
-                    <div className="kv"><dt>{d.version}</dt><dd>{release.version}</dd></div>
-                    <div className="kv"><dt>{d.size}</dt><dd>{mb(files.windows.sizeBytes, c.locale)}</dd></div>
-                    {release.date ? <div className="kv"><dt>{d.date}</dt><dd>{release.date}</dd></div> : null}
-                  </dl>
-                  <div><Sha c={c} file={files.windows} label={d.sha} /></div>
-                  <div className="btns">
-                    <a className="btn-dl" href={urls.download(files.windows.name)}>
-                      <span>{d.windows.btn}<br /><small>{files.windows.name}</small></span>
-                    </a>
+                  <p className="sub"><Extensions>{d.windows.sub}</Extensions></p>
+                  <div className="dl-files">
+                    <div>
+                      <a className="btn-dl" href={urls.download(files.windows.name)}>{d.windows.btn}</a>
+                      <span className="mini">{release.version} · {mb(files.windows.sizeBytes, c.locale)}</span>
+                    </div>
                   </div>
+                  <Verify c={c} files={[files.windows]} />
                 </article>
                 <article className="dl-card">
                   <h3>{d.linux.h}</h3>
                   <p className="sub">{d.linux.sub}</p>
-                  <dl className="card-kv" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(110px,1fr))' }}>
-                    <div className="kv"><dt>{d.version}</dt><dd>{release.version}</dd></div>
-                    <div className="kv"><dt>.deb</dt><dd>{mb(files.deb.sizeBytes, c.locale)}</dd></div>
-                    <div className="kv"><dt>AppImage</dt><dd>{mb(files.appImage.sizeBytes, c.locale)}</dd></div>
-                  </dl>
-                  <div>
-                    <Sha c={c} file={files.deb} label={d.shaDeb} />
-                    <div style={{ marginBlockStart: 8 }}><Sha c={c} file={files.appImage} label={d.shaAppImage} /></div>
+                  <div className="dl-files">
+                    <div>
+                      <a className="btn-dl navy" href={urls.download(files.deb.name)}><span><Extensions>{d.linux.deb}</Extensions></span></a>
+                      <span className="mini">{release.version} · {mb(files.deb.sizeBytes, c.locale)}</span>
+                    </div>
+                    <div>
+                      <a className="btn-dl quiet" href={urls.download(files.appImage.name)}>{d.linux.appImage}</a>
+                      <span className="mini">{release.version} · {mb(files.appImage.sizeBytes, c.locale)}</span>
+                    </div>
                   </div>
-                  <div className="btns">
-                    <a className="btn-dl navy" href={urls.download(files.deb.name)}>{d.linux.deb}</a>
-                    <a className="btn-dl quiet" href={urls.download(files.appImage.name)}>{d.linux.appImage}</a>
-                  </div>
+                  <Verify c={c} files={[files.deb, files.appImage]} />
                 </article>
               </div>
               <p style={{ marginBlockStart: 22 }}>
@@ -254,7 +255,7 @@ export function Landing({ c }: { c: Content }) {
                 </div>
                 <div style={{ paddingBlockEnd: 30 }}>
                   <div className="win" role="img" aria-label={c.smart.winTitle} lang={c.locale === 'ar' ? 'ar' : 'en'}>
-                    <h4>{c.smart.winTitle}</h4>
+                    <p className="win-title">{c.smart.winTitle}</p>
                     <p>{c.smart.winBody}</p>
                     <span className="more">{c.smart.more}</span>
                     <div className="btnrow">

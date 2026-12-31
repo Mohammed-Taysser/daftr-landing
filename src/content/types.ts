@@ -18,7 +18,8 @@ export type Content = {
   guideHref: string;
   whatsNewHref: string;
   brand: string;
-  nav: { day: string; safe: string; download: string; faq: string; guide: string; whatsNew: string };
+  nav: { menu: string; day: string; safe: string; download: string; faq: string; guide: string; whatsNew: string };
+  guideMenu: { topics: { page: string; label: string }[]; all: string }; // {n}
   hero: {
     eyebrow: string;
     h1a: string;
@@ -57,12 +58,7 @@ export type Content = {
     lead: string;
     windows: { h: string; sub: string; btn: string };
     linux: { h: string; sub: string; deb: string; appImage: string };
-    version: string;
-    size: string;
-    date: string;
-    sha: string;
-    shaDeb: string;
-    shaAppImage: string;
+    verify: string;
     copy: string;
     copied: string;
     pending: string;
