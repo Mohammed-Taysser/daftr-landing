@@ -64,7 +64,7 @@ A new dependency needs a licence check (MIT, Apache-2.0 or OFL only) and its new
 
 ## 10. Agents and skills
 
-Subagents run on Sonnet (`.claude/settings.json`). Skills: `landing-change` (start here for any change), `landing-verify`, `landing-release`, `landing-commit`. Agent: `copy-reviewer` (read-only review of Arabic and English copy and of claims).
+Subagents run on Sonnet (`.claude/settings.json`). Skills: `landing-change` (start here for any change), `landing-verify`, `landing-release`, `landing-commit`, and two vendored for UI work, `impeccable` and `make-interfaces-feel-better` ([VENDORED](.claude/skills/VENDORED.md)). Agent: `copy-reviewer` (read-only review of Arabic and English copy and of claims).
 
 ## 11. Precedence
 
