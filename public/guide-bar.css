@@ -1,9 +1,11 @@
-/* The site's bar on the guide's pages (scripts/brand-guide.mjs). Colours are the guide's own names. */
-body{display:flex;flex-direction:column;block-size:100vh;block-size:100dvh;margin:0}
+/* The site's bar, the chapters and the page turner on the guide's pages (scripts/brand-guide.mjs).
+   Colours are the guide's own names; the drawings' come with guide-art.css. */
+:root{--bar:56px;--turn:60px;--search:49px;--course:324px}
+body{position:relative;display:flex;flex-direction:column;block-size:100vh;block-size:100dvh;margin:0}
 #root{flex:1;min-block-size:0}
 #root>div{block-size:100%}
 #root>div>header{display:none}
-.site-bar{display:flex;align-items:center;gap:8px 18px;padding:8px 16px;background:var(--color-cover);color:var(--color-cover-ink);font-size:15px;font-weight:600}
+.site-bar{display:flex;flex:none;align-items:center;gap:8px 18px;box-sizing:border-box;block-size:var(--bar);padding:8px 16px;background:var(--color-cover);color:var(--color-cover-ink);font-size:15px;font-weight:600}
 .site-bar a{display:inline-flex;align-items:center;min-block-size:40px;color:inherit;text-decoration:none;white-space:nowrap}
 .site-bar a:hover{color:var(--color-gold)}
 .site-bar a:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
@@ -14,10 +16,72 @@ body{display:flex;flex-direction:column;block-size:100vh;block-size:100dvh;margi
 .site-bar .site-dl{padding-inline:16px;border-radius:4px;background:var(--color-gold);color:var(--color-cover)}
 .site-bar .site-dl:hover{color:var(--color-cover);background:var(--color-gold-edge)}
 .site-bar .site-lang{color:var(--color-gold)}
+
+/* The chapters lie over the guide's own list, under its search box, and step aside for the results. */
+.course{position:absolute;z-index:1;inset-block:calc(var(--bar) + var(--search)) var(--turn);inset-inline-start:0;box-sizing:border-box;inline-size:calc(var(--course) - 1px);padding:12px 10px 24px;overflow-y:auto;overscroll-behavior:contain;background:var(--color-paper);color:var(--color-ink);font-size:15px;scrollbar-width:thin}
+.course :is(ol,ul,p){margin:0;padding:0;list-style:none}
+.course a{color:inherit;text-decoration:none}
+.course :focus-visible,.lesson-turn a:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+.course-read{position:sticky;z-index:1;inset-block-start:-12px;display:grid;gap:8px;padding:12px 8px 12px!important;margin-block:-12px 6px!important;background:var(--color-paper);color:var(--color-ink-soft);font-size:13.5px;font-weight:600}
+.course-read[hidden]{display:none}
+.course-read progress{appearance:none;inline-size:100%;block-size:8px;border:0;border-radius:4px;overflow:hidden;background:var(--color-select)}
+.course-read progress::-webkit-progress-bar{background:var(--color-select)}
+.course-read progress::-webkit-progress-value{border-radius:4px;background:var(--art-green)}
+.course-read progress::-moz-progress-bar{border-radius:4px;background:var(--art-green)}
+.course details{margin-block-end:6px;border-radius:10px}
+.course details[open]{background:var(--color-work)}
+.course summary{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;color:var(--color-cover);font-weight:700;line-height:1.35;cursor:pointer;list-style:none}
+.course summary::-webkit-details-marker{display:none}
+.course summary:hover{background:var(--color-hover)}
+.course summary span{flex:1}
+.course summary b{min-inline-size:26px;padding-inline:4px;border-radius:6px;background:var(--color-select);font-size:13px;line-height:24px;text-align:center}
+.course details[data-read] summary b{background:var(--art-green);color:var(--art-paper)}
+.course .art{flex:none;inline-size:40px;block-size:40px;transition:scale .25s cubic-bezier(.16,1,.3,1)}
+.course summary:hover .art,.course details[open] .art{scale:1.1}
+.course ol{padding:2px 8px 10px!important}
+.course ol>li>a{position:relative;display:flex;align-items:flex-start;gap:12px;padding:7px 10px 7px 8px;border-radius:8px;line-height:1.45}
+.course ol>li>a:hover{background:var(--color-hover)}
+.course ol>li>a[aria-current]{background:var(--color-cover);color:var(--color-paper);font-weight:600}
+/* A ring for each page on one line, filled and ticked once it was read. */
+.course i{position:relative;flex:none;box-sizing:border-box;inline-size:20px;block-size:20px;margin:1px 2px;border:2px solid var(--color-edge);border-radius:50%;background:var(--color-paper)}
+.course ol>li{position:relative}
+.course ol>li:not(:last-child)::before{content:'';position:absolute;inset-block:26px -8px;inset-inline-start:19px;inline-size:2px;background:var(--color-grid-line)}
+.course [aria-current] i{border-color:var(--art-gold);background:var(--art-gold)}
+.course [data-read]>a i{border-color:var(--art-green);background:var(--art-green)}
+.course [data-read]>a i::after{content:'';position:absolute;inset:2px 5px 4px;border:solid var(--art-paper);border-width:0 2px 2px 0;rotate:45deg}
+.course ul{padding:4px 0 6px!important;padding-inline-start:44px!important}
+.course ul a{display:block;padding:4px 8px;border-radius:6px;color:var(--color-ink-soft);font-size:14px;line-height:1.45}
+.course ul a:hover{background:var(--color-hover)}
+.course ul a[data-here]{color:var(--color-cover);font-weight:700}
+
+.lesson-turn{position:absolute;inset-block-end:0;inset-inline:0;display:flex;justify-content:space-between;gap:12px;box-sizing:border-box;block-size:var(--turn);padding:6px 16px;border-block-start:1px solid var(--color-grid-line);background:var(--color-paper);color:var(--color-cover)}
+.lesson-turn a{display:grid;align-content:center;min-inline-size:0;max-inline-size:48%;padding-inline:16px;border-radius:8px;color:inherit;line-height:1.35;text-decoration:none}
+.lesson-turn a:hover{background:var(--color-hover)}
+.lesson-turn small{color:var(--color-ink-soft);font-size:12.5px}
+.lesson-turn span{overflow:hidden;font-size:15px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.lesson-turn .next{background:var(--color-gold);text-align:end}
+.lesson-turn .next small{color:var(--color-cover)}
+.lesson-turn .next:hover{background:var(--color-gold-edge)}
+#root{margin-block-end:var(--turn)}
+@media (min-width:768px){
+  [data-testid=user-guide-rail]{inline-size:var(--course)!important}
+  #user-guide-list{visibility:hidden}
+}
+body:has(#user-guide-search:not(:placeholder-shown)) .course{display:none}
+body:has(#user-guide-search:not(:placeholder-shown)) #user-guide-list{visibility:visible}
+@media (prefers-reduced-motion:reduce){.course .art{transition:none}}
+
 @media (max-width:767px){
+  :root{--search:61px}
+  .course{display:none;inline-size:100%}
+  body:has([data-testid=user-guide-rail][data-open=true]) .course{display:block}
+  body:has([data-testid=user-guide-rail][data-open=true]) #user-guide-list{visibility:hidden}
+  body:has(#user-guide-search:not(:placeholder-shown)) .course{display:none!important}
+  .course ol>li>a{padding-block:10px}
+  .course ul a{padding-block:8px}
   .site-bar{gap:12px;padding-inline:12px}
   .site-bar .site-wide,.site-bar .site-brand span{display:none}
   .site-bar .site-guide{padding-inline-start:12px}
   .site-bar nav{gap:14px}
 }
-@media print{.site-bar{display:none}}
+@media print{.site-bar,.course,.lesson-turn{display:none}#root{margin:0}}

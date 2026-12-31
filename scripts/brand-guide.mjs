@@ -1,17 +1,41 @@
-// `pnpm brand-guide`: puts the site's bar on every guide page, after the guide is copied in.
-// Safe to run again. The bar sits outside #root, which the guide's own script hydrates.
+// `pnpm brand-guide`: gives every guide page the site's bar, its chapters as a course and the way to
+// the next page, after the guide is copied in. Safe to run again. All of it sits outside #root,
+// which the guide's own script hydrates; the guide's own list stays under it for its search.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { ART } from '../src/art.ts';
 
 const PUBLIC = resolve(import.meta.dirname, '..', 'public');
-const SITES = [
-  { folder: 'guide', home: '/', brand: 'دَفتر', label: 'الموقع', toHome: 'الصفحة الرئيسية', whatsNew: 'ما الجديد', download: 'التحميل' },
-  { folder: 'en/guide', home: '/en/', brand: 'Daftr', label: 'Site', toHome: 'Home page', whatsNew: "What's new", download: 'Download' },
+const CHAPTERS = [
+  { art: 'pc', ar: 'البداية والدخول', en: 'Getting started', pages: ['first-run', 'startup-passphrase', 'signing-in', 'pin', 'forgot-owner-password', 'recovery-key'] },
+  { art: 'till', ar: 'البيع والزبائن', en: 'Selling and customers', pages: ['selling-on-pos', 'returns-and-exchange', 'customers', 'book-requests'] },
+  { art: 'stock', ar: 'الأصناف والمخزون', en: 'Products and stock', pages: ['products', 'labels', 'stock', 'suppliers', 'purchases', 'purchase-returns'] },
+  { art: 'drawer', ar: 'الدرج والورديات', en: 'The drawer and shifts', pages: ['shifts-and-day-close', 'cash-in-and-out', 'expenses'] },
+  { art: 'numbers', ar: 'التقارير', en: 'Reports', pages: ['reports', 'profit-report'] },
+  { art: 'staff', ar: 'الموظفون والصلاحيات', en: 'Staff and permissions', pages: ['users-and-roles', 'roles-and-permissions', 'audit-log', 'notifications'] },
+  { art: 'settings', ar: 'الإعدادات والحماية', en: 'Settings and safety', pages: ['settings-printers-scanner', 'backup-and-restore', 'updating-daftr', 'whats-new', 'troubleshooting'] },
 ];
-const STYLE = '<link rel="stylesheet" href="/guide-bar.css">';
-const OLD_BAR = /<div class="site-bar">.*?<\/div><!--\/site-bar-->/s;
+const ORDER = CHAPTERS.flatMap(({ pages }) => pages);
+const SITES = [
+  {
+    folder: 'guide', lang: 'ar', home: '/', brand: 'دَفتر', label: 'الموقع', toHome: 'الصفحة الرئيسية', whatsNew: 'ما الجديد', download: 'التحميل',
+    chapters: 'فصول الدليل', read: 'قرأت {n} من {all}', done: 'قرأتها', previous: 'السابق', next: 'التالي',
+  },
+  {
+    folder: 'en/guide', lang: 'en', home: '/en/', brand: 'Daftr', label: 'Site', toHome: 'Home page', whatsNew: "What's new", download: 'Download',
+    chapters: 'Chapters of the guide', read: '{n} of {all} read', done: 'Read', previous: 'Back', next: 'Next',
+  },
+];
+const HEAD =
+  '<link rel="stylesheet" href="/guide-art.css"><link rel="stylesheet" href="/guide-bar.css"><script src="/guide-bar.js" defer></script>';
+const OLD_HEAD = /(<link rel="stylesheet" href="\/guide-art\.css">)?<link rel="stylesheet" href="\/guide-bar\.css">(<script src="\/guide-bar\.js" defer><\/script>)?/;
+const OLD_BAR = /<div class="site-bar">.*?<!--\/site-bar-->/s;
 const LANGUAGE = /<a href="([^"]+)" hrefLang="(\w+)"[^>]*data-testid="guide-web-language"[^>]*>([^<]+)<\/a>/;
 const TITLE = /data-testid="guide-web-title"[^>]*>([^<]+)</;
+const PAGE = /<a href="[^"]+" data-testid="user-guide-toc-([\w-]+)"[^>]*>([^<]+)<\/a>/g;
+const SECTION = /<a href="([^"]+)" data-testid="user-guide-section-link-[^"]*"[^>]*>([^<]+)<\/a>/g;
+
+const drawing = (name) => `<svg class="art" viewBox="0 0 48 48" aria-hidden="true">${ART[name].join('')}</svg>`;
 
 function barOf(html, site) {
   const [, href, lang, language] = html.match(LANGUAGE);
@@ -24,10 +48,46 @@ function barOf(html, site) {
     `<nav aria-label="${site.label}"><a href="${site.home}">${site.toHome}</a>` +
     `<a class="site-wide" href="${site.home}whats-new/">${site.whatsNew}</a>` +
     `<a class="site-wide site-dl" href="${site.home}#download">${site.download}</a>` +
-    `<a class="site-lang" href="${href}" hreflang="${lang}" lang="${lang}">${language}</a></nav>` +
-    '</div><!--/site-bar-->'
+    `<a class="site-lang" href="${href}" hreflang="${lang}" lang="${lang}">${language}</a></nav></div>`
   );
 }
+
+function courseOf(html, site, open, titles) {
+  const sections = [...html.matchAll(SECTION)].map(([, href, name]) => `<li><a href="${href}">${name}</a></li>`).join('');
+  const lesson = (page) =>
+    `<li data-page="${page}"><a href="${page}.html"${page === open ? ' aria-current="page"' : ''}><i aria-hidden="true"></i>${titles.get(page)}</a>` +
+    `${page === open && sections ? `<ul>${sections}</ul>` : ''}</li>`;
+  const chapter = ({ art, pages, [site.lang]: name }) =>
+    `<details${pages.includes(open) ? ' open' : ''}><summary>${drawing(art)}<span>${name}</span><b>${pages.length}</b></summary><ol>${pages.map(lesson).join('')}</ol></details>`;
+
+  return (
+    `<nav class="course" aria-label="${site.chapters}" data-open="${open}" data-done="${site.done}">` +
+    `<p class="course-read" data-read="${site.read}" hidden><span></span><progress max="${ORDER.length}" value="0" aria-hidden="true"></progress></p>` +
+    `${CHAPTERS.map(chapter).join('')}</nav>`
+  );
+}
+
+function turnOf(site, open, titles) {
+  const at = ORDER.indexOf(open);
+  const side = (page, word, name) =>
+    page ? `<a class="${name}" href="${page}.html"><small>${word}</small><span>${titles.get(page)}</span></a>` : '<span></span>';
+
+  return `<nav class="lesson-turn" aria-label="${site.previous} / ${site.next}">${side(ORDER[at - 1], site.previous, 'back')}${side(ORDER[at + 1], site.next, 'next')}</nav>`;
+}
+
+function stop(message) {
+  console.error(message);
+  process.exit(1);
+}
+
+// The drawings' colours and motion, from the site's own files.
+const STYLES = resolve(import.meta.dirname, '..', 'src', 'styles');
+const colours = readFileSync(join(STYLES, 'tokens.css'), 'utf8').match(/--art-[\w-]+: *[^;]+;/g).join('');
+
+writeFileSync(
+  join(PUBLIC, 'guide-art.css'),
+  `/* Written by scripts/brand-guide.mjs from src/styles/. */\n:root{${colours}}\n${readFileSync(join(STYLES, 'art.css'), 'utf8')}`,
+);
 
 let count = 0;
 
@@ -36,14 +96,24 @@ for (const site of SITES) {
 
   for (const name of readdirSync(folder).filter((file) => file.endsWith('.html'))) {
     const file = join(folder, name);
-    const html = readFileSync(file, 'utf8').replace(OLD_BAR, '').replace(STYLE, '');
+    const html = readFileSync(file, 'utf8').replace(OLD_BAR, '').replace(OLD_HEAD, '');
 
     if (!LANGUAGE.test(html) || !TITLE.test(html) || !html.includes('<body><div id="root"')) {
-      console.error(`${site.folder}/${name}: the guide's header changed, so this script must follow it.`);
-      process.exit(1);
+      stop(`${site.folder}/${name}: the guide's header changed, so this script must follow it.`);
     }
 
-    writeFileSync(file, html.replace('</head>', () => `${STYLE}</head>`).replace('<body>', () => `<body>${barOf(html, site)}`));
+    const titles = new Map([...html.matchAll(PAGE)].map(([, page, title]) => [page, title]));
+    const lost = [...titles.keys()].filter((page) => !ORDER.includes(page));
+    const gone = ORDER.filter((page) => !titles.has(page));
+
+    if (lost.length + gone.length > 0) {
+      stop(`${site.folder}/${name}: put in a chapter: ${lost.join(', ') || 'none'}; take out: ${gone.join(', ') || 'none'} (CHAPTERS).`);
+    }
+
+    const open = name === 'index.html' ? ORDER[0] : name.replace('.html', '');
+    const added = `${barOf(html, site)}${courseOf(html, site, open, titles)}${turnOf(site, open, titles)}<!--/site-bar-->`;
+
+    writeFileSync(file, html.replace('</head>', () => `${HEAD}</head>`).replace('<body>', () => `<body>${added}`));
     count += 1;
   }
 }

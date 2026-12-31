@@ -19,7 +19,7 @@ TypeScript is 6.0.x, the newest version `eslint-config-next`'s TypeScript suppor
 
 ## The user guide
 
-`public/guide`, `public/en/guide` and `public/assets` come from the Daftr repo's `pnpm guide:web` (task 10.7c). The builder writes `guide/` (Arabic), `en/guide/` (English) and `assets/`; they are copied to the matching places in `public/`. Rebuild them in the Daftr repo and copy them again when the guide changes, then run `pnpm brand-guide`: it puts the site's bar (home page, download, language) on every page, and `pnpm check` fails on a page without it.
+`public/guide`, `public/en/guide` and `public/assets` come from the Daftr repo's `pnpm guide:web` (task 10.7c). The builder writes `guide/` (Arabic), `en/guide/` (English) and `assets/`; they are copied to the matching places in `public/`. Rebuild them in the Daftr repo and copy them again when the guide changes, then run `pnpm brand-guide`: it puts the site's bar, the chapters and the way to the next page on every page, and `pnpm check` fails on a page without them. The chapters are `CHAPTERS` in `scripts/brand-guide.mjs`: a new guide page has to be given one, or the script stops and names it. Which pages were read is kept in the reader's own browser.
 
 ## What's new
 
