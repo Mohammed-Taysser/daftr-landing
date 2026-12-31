@@ -8,13 +8,13 @@ import { site as SITE } from '../src/site.ts';
 
 const PUBLIC = resolve(import.meta.dirname, '..', 'public');
 const CHAPTERS = [
-  { art: 'pc', ar: 'البداية والدخول', en: 'Getting started', pages: ['first-run', 'startup-passphrase', 'signing-in', 'pin', 'forgot-owner-password', 'recovery-key'] },
-  { art: 'till', ar: 'البيع والزبائن', en: 'Selling and customers', pages: ['selling-on-pos', 'returns-and-exchange', 'customers', 'book-requests'] },
+  { art: 'pc', ar: 'البداية والدخول', en: 'Getting started', pages: ['first-run', 'startup-passphrase', 'signing-in', 'pin', 'forgot-owner-password', 'recovery-key', 'getting-around'] },
+  { art: 'till', ar: 'البيع والزبائن', en: 'Selling and customers', pages: ['selling-on-pos', 'returns-and-exchange', 'customers', 'book-requests', 'printed-papers'] },
   { art: 'stock', ar: 'الأصناف والمخزون', en: 'Products and stock', pages: ['products', 'labels', 'stock', 'stock-count', 'suppliers', 'purchases', 'purchase-returns'] },
   { art: 'drawer', ar: 'الدرج والورديات', en: 'The drawer and shifts', pages: ['shifts-and-day-close', 'cash-in-and-out', 'expenses'] },
   { art: 'numbers', ar: 'التقارير', en: 'Reports', pages: ['reports', 'inventory-valuation', 'purchases-and-expenses', 'payments-report', 'profit-report'] },
   { art: 'staff', ar: 'الموظفون والصلاحيات', en: 'Staff and permissions', pages: ['users-and-roles', 'roles-and-permissions', 'audit-log', 'notifications'] },
-  { art: 'settings', ar: 'الإعدادات والحماية', en: 'Settings and safety', pages: ['settings-printers-scanner', 'backup-and-restore', 'updating-daftr', 'whats-new', 'troubleshooting'] },
+  { art: 'settings', ar: 'الإعدادات والحماية', en: 'Settings and safety', pages: ['settings-printers-scanner', 'settings-groups', 'backup-and-restore', 'updating-daftr', 'whats-new', 'troubleshooting'] },
 ];
 const ORDER = CHAPTERS.flatMap(({ pages }) => pages);
 const SITES = [
