@@ -54,6 +54,7 @@ function checkUrl(file, url, kind) {
 for (const file of htmlFiles) {
   const rel = relative(OUT, file);
   const html = readFileSync(file, 'utf8');
+  if (/^(en\/)?guide\//.test(rel) && !html.includes('class="site-bar"')) fail(rel, 'no site bar: run `pnpm brand-guide`');
   const htmlTag = html.match(/<html[^>]*>/i)?.[0] ?? '';
   if (!attr(htmlTag, 'lang')) fail(rel, 'missing lang on <html>');
   if (!['rtl', 'ltr'].includes(attr(htmlTag, 'dir'))) fail(rel, 'missing dir on <html>');
