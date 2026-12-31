@@ -10,6 +10,8 @@ export const metaFor = (c: Content, { title, description, path }: Page = { title
   title,
   description,
   applicationName: c.brand,
+  // Results may show the share picture large and the whole description.
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico' }], apple: '/icon-256.png' },
   alternates: {
     canonical: `${c.home}${path}`,

@@ -74,7 +74,10 @@ function checkFound(rel, html) {
     if (found !== url) fail(rel, `hreflang ${lang} is ${found}, not ${url}`);
   }
   if (!pages.has(twinOf(rel))) fail(rel, `no page in the other language: ${twinOf(rel)}`);
-  if (/<meta name="robots" content="[^"]*noindex/.test(head)) fail(rel, 'noindex');
+  const robotsTag = metaOf(head, 'robots');
+  if (/noindex/.test(robotsTag)) fail(rel, 'noindex');
+  if (!robotsTag.includes('max-image-preview:large')) fail(rel, 'no large picture preview allowed');
+  if (!/rel="apple-touch-icon"/.test(head) || !/href="\/favicon\.ico"/.test(head)) fail(rel, 'icons missing');
 
   for (const key of ['og:type', 'og:title', 'og:description', 'og:url', 'og:site_name', 'og:locale', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card']) {
     if (!metaOf(head, key)) fail(rel, `head without ${key}`);

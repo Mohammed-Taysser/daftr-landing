@@ -99,7 +99,8 @@ function foundBy(html, site, name, titles) {
       '<!--found-->' +
       `<meta name="description" content="${about}"><link rel="canonical" href="${url}">` +
       `<link rel="alternate" hreflang="ar" href="${SITE.url}/${path}"><link rel="alternate" hreflang="en" href="${SITE.url}/en/${path}"><link rel="alternate" hreflang="x-default" href="${SITE.url}/${path}">` +
-      `<link rel="icon" href="/icon.svg" type="image/svg+xml">` +
+      `<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/icon-256.png">` +
+      `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">` +
       `<meta property="og:type" content="article"><meta property="og:site_name" content="${site.brand}"><meta property="og:locale" content="${site.locale}"><meta property="og:locale:alternate" content="${site.other}">` +
       `<meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:url" content="${url}">` +
       `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${title}">` +

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://daftr-landing.vercel.app/sitemap.xml
