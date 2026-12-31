@@ -70,8 +70,12 @@ export function Landing({ c }: { c: Content }) {
               <a href="#download">
                 {c.hero.orLinux}
                 <Ltr>.deb</Ltr>
-                {c.hero.linuxLine[1]}
-                <Ltr>AppImage</Ltr>
+                {release.files.appImage ? (
+                  <>
+                    {c.hero.linuxLine[1]}
+                    <Ltr>AppImage</Ltr>
+                  </>
+                ) : null}
               </a>
             </p>
           </div>

@@ -92,10 +92,12 @@ export function Download({ c }: { c: Content }) {
               </li>
               <li>{d.start}</li>
             </ol>
-            <p className="mini">
-              {d.linux.other} <a href={urls.download(files.appImage.name)}>{d.linux.appImage}</a> ({mb(files.appImage.sizeBytes, c.locale)})
-            </p>
-            <Verify c={c} files={[files.deb, files.appImage]} />
+            {files.appImage ? (
+              <p className="mini">
+                {d.linux.other} <a href={urls.download(files.appImage.name)}>{d.linux.appImage}</a> ({mb(files.appImage.sizeBytes, c.locale)})
+              </p>
+            ) : null}
+            <Verify c={c} files={files.appImage ? [files.deb, files.appImage] : [files.deb]} />
           </Panel>
         </div>
         <aside className="ticket-stub" aria-label={d.stub}>

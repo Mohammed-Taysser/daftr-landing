@@ -1,6 +1,7 @@
 // node scripts/fill-release.mjs --sums <SHA256SUMS> --dir <folder with the files> --version x.y.z [--date YYYY-MM-DD]
 // Rewrites src/release.ts from a release's SHA256SUMS and the files' sizes.
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+// The Windows installer and the .deb are required; an AppImage is listed only if the release has one.
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -27,10 +28,11 @@ for (const line of readFileSync(sums, 'utf8').split('\n')) {
   if (m) hashes.set(m[2].trim(), m[1].toLowerCase());
 }
 
+const appImage = `Daftr-${version}.AppImage`;
 const names = {
   windows: `Daftr-Setup-${version}.exe`,
   deb: `daftr_${version}_amd64.deb`,
-  appImage: `Daftr-${version}.AppImage`,
+  ...(hashes.has(appImage) || existsSync(join(dir, appImage)) ? { appImage } : {}),
 };
 
 const entries = Object.entries(names).map(([key, name]) => {
