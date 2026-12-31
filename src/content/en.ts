@@ -9,7 +9,7 @@ export const en: Content = {
     'Daftr is for bookshops, school-book sellers and stationery shops. Scan and sell, see what is running low, and close the day. Free during version 1.',
   home: '/en/',
   switchTo: { href: '/', label: 'العربية', lang: 'ar' },
-  guideHref: '/en/guide/',
+  guideHref: '/en/guide/index.html',
   whatsNewHref: '/en/whats-new/',
   brand: 'Daftr',
   nav: { day: 'A day with Daftr', safe: 'Your data', download: 'Download', faq: 'FAQ', guide: 'User guide', whatsNew: "What's new" },

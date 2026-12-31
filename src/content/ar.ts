@@ -9,7 +9,7 @@ export const ar: Content = {
     'دفتر برنامج للمكتبات ومحلات الكتب المدرسية والقرطاسية. تبيع بالباركود، وتعرف ما قارب على النفاد، وتقفل يومك. مجاني في النسخة الأولى.',
   home: '/',
   switchTo: { href: '/en/', label: 'English', lang: 'en' },
-  guideHref: '/guide/',
+  guideHref: '/guide/index.html',
   whatsNewHref: '/whats-new/',
   brand: 'دَفتر',
   nav: { day: 'يومك مع دفتر', safe: 'البيانات', download: 'التحميل', faq: 'أسئلة', guide: 'دليل المستخدم', whatsNew: 'ما الجديد' },
