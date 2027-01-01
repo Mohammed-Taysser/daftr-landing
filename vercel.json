@@ -23,7 +23,16 @@
       ]
     },
     {
-      "source": "/(fonts|assets|_next/static)/(.*)",
+      "source": "/(fonts|_next/static)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*).(woff|woff2|webp)",
       "headers": [
         {
           "key": "Cache-Control",
