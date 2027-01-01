@@ -9,8 +9,15 @@ export type ReleaseFile = {
   sha256: string | null; // TODO: 64 hex characters, from SHA256SUMS
 };
 
-// A release lists only the files it has: 1.1.0 and later have no AppImage.
-export type ReleaseFiles = { windows: ReleaseFile; deb: ReleaseFile; appImage?: ReleaseFile };
+// A release lists only the files it has: 1.1.0 and later have no AppImage, and 1.0.0 has no update
+// files, because there was nothing to update from.
+export type ReleaseFiles = {
+  windows: ReleaseFile;
+  deb: ReleaseFile;
+  appImage?: ReleaseFile;
+  windowsUpdate?: ReleaseFile;
+  debUpdate?: ReleaseFile;
+};
 
 export const release = {
   version: '1.0.0',

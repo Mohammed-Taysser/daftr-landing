@@ -80,6 +80,7 @@ export type Content = {
     windows: { h: string; title: string; sub: string; btn: string; steps: [string, string]; see: string };
     linux: { h: string; title: string; sub: string; deb: string; steps: [string, string]; other: string; appImage: string };
     start: string; // the last step on both systems
+    update: { title: string; btn: string; steps: [string, string, string] }; // for a PC that has Daftr
     stub: string;
     version: string;
     date: string;

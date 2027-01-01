@@ -407,6 +407,7 @@ body{background:var(--cover);color:var(--cover-ink)}
 .after .sha{max-inline-size:470px}
 .os-panel>.mini{margin-block-start:18px}
 .os-panel .verify{margin-block-start:24px}
+.os-panel .update .btn-dl{justify-content:center;gap:18px;min-inline-size:0;min-block-size:48px;margin-block:4px 22px;font-size:16px}
 .ticket-stub dl{display:grid;gap:10px;margin:0}
 .ticket-stub dl div{display:flex;justify-content:space-between;gap:12px;padding-block-end:9px;border-block-end:1px dotted var(--edge);font-size:15px}
 .ticket-stub dt{color:var(--ink-soft)}

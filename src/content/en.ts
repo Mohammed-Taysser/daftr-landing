@@ -151,6 +151,10 @@ export const en: Content = {
       h: 'Linux', title: 'Daftr for Linux', sub: '.deb package · 64-bit · Ubuntu and Linux Mint', deb: 'Download the .deb',
       steps: ['Wait for the file to come down.', 'Open a terminal in your Downloads folder and paste this:'], other: 'Another distribution?', appImage: 'Download the AppImage',
     },
+    update: {
+      title: 'Already have Daftr? Download the update file', btn: 'Download the update file',
+      steps: ['Take a backup on a USB stick.', 'In Daftr: Tools › Settings › Update, then "Update from a file…" and choose the file you downloaded.', 'Press "Update now" and type your password. Your data stays as it is.'],
+    },
     start: "Write the shop's name, keep the Recovery Key safe, and start selling.",
     stub: 'About this release',
     version: 'Version',

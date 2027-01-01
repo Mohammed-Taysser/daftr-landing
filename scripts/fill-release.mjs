@@ -1,6 +1,9 @@
 // node scripts/fill-release.mjs --sums <SHA256SUMS> --dir <folder with the files> --version x.y.z [--date YYYY-MM-DD]
 // Rewrites src/release.ts from a release's SHA256SUMS and the files' sizes.
-// The Windows installer and the .deb are required; an AppImage is listed only if the release has one.
+// The installers and the signed update file of each system are required, so a release never goes out
+// without them; an AppImage is listed only if the release has one. SHA256SUMS is written before the
+// update files are signed, so a hash it does not have for them is taken from the file itself.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -22,6 +25,7 @@ const fail = (msg) => {
 if (!sums || !dir || !version) fail('usage: --sums <SHA256SUMS> --dir <folder> --version x.y.z [--date YYYY-MM-DD]');
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`bad version: ${version}`);
 
+const hashOf = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const hashes = new Map();
 for (const line of readFileSync(sums, 'utf8').split('\n')) {
   const m = line.match(/^([0-9a-f]{64}) [ *]?(.+)$/i);
@@ -32,18 +36,17 @@ const appImage = `Daftr-${version}.AppImage`;
 const names = {
   windows: `Daftr-Setup-${version}.exe`,
   deb: `daftr_${version}_amd64.deb`,
+  windowsUpdate: `Daftr-${version}-windows.daftr-update`,
+  debUpdate: `Daftr-${version}-linux.daftr-update`,
   ...(hashes.has(appImage) || existsSync(join(dir, appImage)) ? { appImage } : {}),
 };
 
 const entries = Object.entries(names).map(([key, name]) => {
-  const sha = hashes.get(name);
+  const file = join(dir, name);
+  if (!existsSync(file)) fail(`${name} not found in ${dir}`);
+  const size = statSync(file).size;
+  const sha = hashes.get(name) ?? (name.endsWith('.daftr-update') ? hashOf(file) : undefined);
   if (!sha) fail(`${name} is not in ${sums}`);
-  let size;
-  try {
-    size = statSync(join(dir, name)).size;
-  } catch {
-    fail(`${name} not found in ${dir}`);
-  }
   return `    ${key}: { name: '${name}', sizeBytes: ${size}, sha256: '${sha}' },`;
 });
 

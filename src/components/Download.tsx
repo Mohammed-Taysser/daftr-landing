@@ -10,6 +10,8 @@ import { ShareButton } from './ShareButton';
 const mb = (bytes: number | null, locale: Content['locale']) =>
   bytes === null ? '—' : `${Math.round(bytes / 1_048_576)} ${locale === 'ar' ? 'ميجابايت' : 'MB'}`;
 
+const listed = (...files: (ReleaseFile | undefined)[]) => files.filter((file) => file !== undefined);
+
 /** Keeps `.exe` and `.deb` in one piece inside Arabic, the dot included. */
 function Extensions({ children }: { children: string }) {
   return children.split(/(\.exe|\.deb)/).map((part, i) => (i % 2 ? <bdi key={i} dir="ltr">{part}</bdi> : part));
@@ -28,6 +30,27 @@ function Verify({ c, files }: { c: Content; files: ReleaseFile[] }) {
           </div>
         </div>
       ))}
+    </details>
+  );
+}
+
+/** For a PC that already has Daftr; a release with no update file shows nothing. */
+function Update({ c, file }: { c: Content; file: ReleaseFile | undefined }) {
+  if (!file) return null;
+  const { title, btn, steps } = c.download.update;
+
+  return (
+    <details className="verify update">
+      <summary>{title}</summary>
+      <div>
+        <a className="btn-dl quiet" href={urls.download(file.name)}>
+          {btn}
+          <small>{mb(file.sizeBytes, c.locale)}</small>
+        </a>
+        <ol className="after">
+          {steps.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+      </div>
     </details>
   );
 }
@@ -74,7 +97,8 @@ export function Download({ c }: { c: Content }) {
               <li>{d.windows.steps[1]} <a href="#smartscreen">{d.windows.see}</a></li>
               <li>{d.start}</li>
             </ol>
-            <Verify c={c} files={[files.windows]} />
+            <Update c={c} file={files.windowsUpdate} />
+            <Verify c={c} files={listed(files.windows, files.windowsUpdate)} />
           </Panel>
           <Panel os="linux" title={d.linux.title} sub={d.linux.sub}>
             <a className="btn-dl" href={urls.download(files.deb.name)}>
@@ -97,7 +121,8 @@ export function Download({ c }: { c: Content }) {
                 {d.linux.other} <a href={urls.download(files.appImage.name)}>{d.linux.appImage}</a> ({mb(files.appImage.sizeBytes, c.locale)})
               </p>
             ) : null}
-            <Verify c={c} files={files.appImage ? [files.deb, files.appImage] : [files.deb]} />
+            <Update c={c} file={files.debUpdate} />
+            <Verify c={c} files={listed(files.deb, files.appImage, files.debUpdate)} />
           </Panel>
         </div>
         <aside className="ticket-stub" aria-label={d.stub}>
